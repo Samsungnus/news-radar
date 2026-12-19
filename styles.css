@@ -1,0 +1,37 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #172620;
+  background: #f2f1e9;
+  line-height: 1.5;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.shell { max-width: 77rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 3rem); }
+.hero { background: #14241f; color: #faf8ea; border-bottom: .35rem solid #bfd975; }
+.hero .shell { padding-block: clamp(2.2rem, 7vw, 4.7rem) 1.6rem; }
+h1, h2 { font-family: Georgia, serif; line-height: 1.05; margin: 0; }
+h1 { font-size: clamp(3rem, 9vw, 6.25rem); letter-spacing: -.055em; }
+.hero p { color: #e0e6d9; margin: .75rem 0 1.7rem; font-size: clamp(1rem, 2vw, 1.2rem); }
+nav { display: flex; flex-wrap: wrap; gap: .55rem; }
+nav a { color: inherit; border: 1px solid #6c7d72; border-radius: 2rem; padding: .58rem .9rem; }
+nav a:hover, nav a:focus-visible { background: #bfd975; color: #14241f; }
+a { text-decoration: none; }
+a:focus-visible { outline: 3px solid #507137; outline-offset: 3px; }
+.hero a:focus-visible { outline-color: #e0efad; }
+.guide { margin: 1.35rem 0; color: #47564f; font-size: .94rem; }
+.topics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem; }
+section { scroll-margin-top: 1rem; border: 1px solid #d6dacd; border-radius: .8rem; background: #fffef9; min-width: 0; }
+section:target { outline: 3px solid #709448; outline-offset: 2px; }
+h2 { padding: 1rem 1rem .8rem; font-size: 1.85rem; background: #e6eddb; border-radius: .75rem .75rem 0 0; }
+ul { padding: 0; margin: 0; list-style: none; }
+li + li { border-top: 1px solid #e4e6dc; }
+li a { display: grid; grid-template-columns: 1fr auto; gap: .1rem .65rem; padding: .8rem 1rem; color: inherit; position: relative; }
+li a:hover, li a:focus-visible { background: #f1f5e7; }
+li a:hover strong, li a:focus-visible strong { text-decoration: underline; text-underline-offset: .15em; }
+li a::after { content: "↗"; grid-column: 2; grid-row: 1; align-self: start; color: #42652c; }
+li strong { grid-column: 1; grid-row: 1; }
+li small { grid-column: 1; color: #45662e; font-weight: 650; font-size: .8rem; }
+li span { grid-column: 1 / -1; color: #46534d; font-size: .92rem; }
+footer { padding-block: 1.4rem 2rem; }
+footer a { color: #314d26; text-decoration: underline; text-underline-offset: .16em; }
