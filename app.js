@@ -12,6 +12,9 @@ const nav = document.querySelectorAll("#topics a");
 const sourceList = document.querySelector("#sources");
 const videoList = document.querySelector("#videos");
 const topicTitle = document.querySelector("#topic-title");
+const videoNote = document.querySelector("#video-note");
+const videoDate = new Intl.DateTimeFormat("sk-SK", { dateStyle: "medium", timeZone: "Europe/Bratislava" });
+let latestVideos = {};
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -29,7 +32,7 @@ function externalLink(url, text, label) {
   return link;
 }
 
-function sourceRow([name, url, rating, access, description]) {
+function sourceRow([name, url, rating, access]) {
   const row = element("tr");
   const portal = element("th");
   portal.scope = "row";
@@ -42,9 +45,7 @@ function sourceRow([name, url, rating, access, description]) {
   icon.addEventListener("error", () => icon.remove(), { once: true });
   icon.src = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(new URL(url).hostname)}&sz=64`;
   logo.append(icon);
-  const details = element("span");
-  details.append(element("strong", "", name), element("small", "", description));
-  brand.append(logo, details);
+  brand.append(logo, element("strong", "", name));
   portal.append(brand);
 
   const score = element("td", "score", `${scoreFormat.format(rating)} / 10`);
@@ -61,7 +62,7 @@ function sourceRow([name, url, rating, access, description]) {
   return row;
 }
 
-function videoCard([author, handle, id, label, lang]) {
+function videoCard([author, handle, id, label, lang, published]) {
   const card = element("article", "video-card");
   const play = element("button", "video-preview");
   play.type = "button";
@@ -90,14 +91,34 @@ function videoCard([author, handle, id, label, lang]) {
     externalLink(`https://www.youtube.com/watch?v=${id}`, "Otvoriť na YouTube ↗", `Otvoriť video ${label} na YouTube`),
     externalLink(`https://www.youtube.com/@${handle}/videos`, "Kanál ↗", `Ďalšie videá od ${author}`),
   );
-  copy.append(element("h4", "", label), element("p", "byline", `${author} · ${lang}`), links);
+  const date = published ? ` · ${videoDate.format(new Date(published))}` : "";
+  copy.append(element("h4", "", label), element("p", "byline", `${author} · ${lang}${date}`), links);
   card.append(play, copy);
   return card;
 }
 
-function renderTopic() {
+function currentTopic() {
   const requested = location.hash.slice(1);
-  const key = Object.hasOwn(topics, requested) ? requested : "ai";
+  return Object.hasOwn(topics, requested) ? requested : "ai";
+}
+
+function renderVideos(key) {
+  const entries = topics[key].videos.map(([author, handle, id, title, lang]) => {
+    const updated = latestVideos[handle];
+    if (updated && /^[\w-]{11}$/.test(updated.id) && updated.title && Number.isFinite(Date.parse(updated.published))) {
+      return [author, handle, updated.id, updated.title, lang, updated.published];
+    }
+    return [author, handle, id, title, lang];
+  });
+  entries.sort((left, right) => (Date.parse(right[5]) || 0) - (Date.parse(left[5]) || 0));
+  videoList.replaceChildren(...entries.map(videoCard));
+  videoNote.textContent = entries.some(entry => entry[5])
+    ? "Najnovšie dostupné video od každého sledovaného autora. Kontrola približne každé 3 hodiny."
+    : "Ručne vybrané videá. Ďalšie nájdeš na odkaze „Kanál“.";
+}
+
+function renderTopic() {
+  const key = currentTopic();
   const topic = topics[key];
   for (const link of nav) {
     if (link.hash === `#${key}`) link.setAttribute("aria-current", "true");
@@ -107,8 +128,17 @@ function renderTopic() {
   document.title = `${topic.name} · News Radar`;
   sourceList.replaceChildren(...rankedSources(key).slice(0, 10).map(sourceRow));
   document.querySelector("#analysis-link").href = `./analyza.html#${key}`;
-  videoList.replaceChildren(...topic.videos.map(videoCard));
+  renderVideos(key);
 }
 
 window.addEventListener("hashchange", renderTopic);
 renderTopic();
+
+fetch("./latest-videos.json", { cache: "no-cache" })
+  .then(response => response.ok ? response.json() : null)
+  .then(feed => {
+    if (!feed?.videos) return;
+    latestVideos = feed.videos;
+    if (!videoList.querySelector("iframe")) renderVideos(currentTopic());
+  })
+  .catch(() => { /* Keep the curated videos if the feed is unavailable. */ });

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Výber spravodajských, analytických a dátových zdrojov pre AI, technológie, svet, financie, ekonomiku a Európu.">
-  <meta name="theme-color" content="#14241f">
+  <meta name="theme-color" content="#17253d">
   <title>News Radar</title>
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./app.js"></script>
@@ -26,11 +26,15 @@
           <div class="market-item market-index">
             <a href="https://finance.yahoo.com/quote/%5EGSPC/">S&amp;P 500 · Yahoo Finance</a>
             <strong id="spx-value">Načítavam…</strong>
+            <svg id="spx-chart" class="sparkline" viewBox="0 0 160 30" role="img" aria-label="S&P 500: graf sa načítava"><polyline /></svg>
+            <small class="chart-period">Posledná obchodná seansa</small>
             <small id="spx-time">Body · oneskorená kotácia</small>
           </div>
           <div class="market-item">
             <a href="https://exchange.coinbase.com/trade/BTC-USD">Bitcoin · Coinbase</a>
             <strong id="btc-value">Načítavam…</strong>
+            <svg id="btc-chart" class="sparkline" viewBox="0 0 160 30" role="img" aria-label="Bitcoin: graf sa načítava"><polyline /></svg>
+            <small class="chart-period">Posledných 24 hodín</small>
             <small id="btc-time">USD · posledný obchod</small>
           </div>
         </div>
@@ -47,7 +51,7 @@
           <a id="analysis-link" href="./analyza.html">Porovnanie zdrojov ↗</a>
         </div>
         <div class="panel">
-          <table aria-describedby="rating-note">
+          <table class="ranking-table" aria-describedby="rating-note">
             <thead><tr><th scope="col">Portál</th><th scope="col">Rating</th><th scope="col">Prístup</th><th scope="col">Link</th></tr></thead>
             <tbody id="sources"></tbody>
           </table>
@@ -57,7 +61,7 @@
       <section aria-labelledby="videos-title">
         <h3 id="videos-title">Videá na YouTube</h3>
         <div id="videos" class="videos"></div>
-        <p class="note">Vybrané videá. Ďalšie nájdeš na odkaze „Kanál“.</p>
+        <p id="video-note" class="note">Vybrané videá. Ďalšie nájdeš na odkaze „Kanál“.</p>
       </section>
     </div>
   </main>

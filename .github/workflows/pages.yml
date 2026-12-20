@@ -4,6 +4,7 @@ on:
     branches: [main]
   schedule:
     - cron: '7,22,37,52 13-21 * * 1-5'
+    - cron: '19 */3 * * *'
   workflow_dispatch:
 
 permissions:
@@ -32,11 +33,22 @@ jobs:
             mv deployed-spx.json spx.json
           fi
           node scripts/update-spx.mjs || echo "::warning::Index refresh failed. Publishing the last available quote if present."
+      - name: Load YouTube videos
+        env:
+          REFRESH_VIDEOS: ${{ github.event_name != 'schedule' || github.event.schedule == '19 */3 * * *' }}
+        run: |
+          if curl --fail --silent --show-error --max-time 10 https://samsungnus.github.io/news-radar/latest-videos.json -o deployed-videos.json && python3 -m json.tool deployed-videos.json >/dev/null; then
+            mv deployed-videos.json latest-videos.json
+          fi
+          if test "$REFRESH_VIDEOS" = true || ! test -s latest-videos.json; then
+            python3 scripts/update-videos.py || echo "::warning::YouTube refresh failed. Keeping previously published or curated videos."
+          fi
       - name: Collect site files
         run: |
           mkdir site
           cp *.html *.js styles.css site/
           if test -s spx.json; then cp spx.json site/; fi
+          if test -s latest-videos.json; then cp latest-videos.json site/; fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
