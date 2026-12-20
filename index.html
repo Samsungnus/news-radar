@@ -21,6 +21,20 @@
         <a href="#ekonomika">Ekonomika</a>
         <a href="#europa">Európa</a>
       </nav>
+      <aside class="markets" aria-label="S&P 500 a Bitcoin">
+        <div class="market-quotes">
+          <div class="market-item market-index">
+            <a href="https://finance.yahoo.com/quote/%5EGSPC/">S&amp;P 500 · Yahoo Finance</a>
+            <strong id="spx-value">Načítavam…</strong>
+            <small id="spx-time">Body · oneskorená kotácia</small>
+          </div>
+          <div class="market-item">
+            <a href="https://exchange.coinbase.com/trade/BTC-USD">Bitcoin · Coinbase</a>
+            <strong id="btc-value">Načítavam…</strong>
+            <small id="btc-time">USD · posledný obchod</small>
+          </div>
+        </div>
+      </aside>
     </div>
   </header>
   <main class="shell">
@@ -28,14 +42,17 @@
     <h2 id="topic-title" aria-live="polite"></h2>
     <div class="dashboard">
       <section aria-labelledby="sources-title">
-        <h3 id="sources-title">Zdroje</h3>
+        <div class="section-header">
+          <h3 id="sources-title">Top 10 zdrojov</h3>
+          <a id="analysis-link" href="./analyza.html">Porovnanie zdrojov ↗</a>
+        </div>
         <div class="panel">
           <table aria-describedby="rating-note">
             <thead><tr><th scope="col">Portál</th><th scope="col">Rating</th><th scope="col">Prístup</th><th scope="col">Link</th></tr></thead>
             <tbody id="sources"></tbody>
           </table>
         </div>
-        <p id="rating-note" class="note">Redakčný rating z 5 zohľadňuje kvalitu spracovania, prácu so zdrojmi a prínos k téme. Prístup sa môže líšiť podľa krajiny.</p>
+        <p id="rating-note" class="note">Redakčný rating 0–10 zohľadňuje dôveryhodnosť, hĺbku a užitočnosť v danej téme. Prístup sa môže líšiť podľa krajiny.</p>
       </section>
       <section aria-labelledby="videos-title">
         <h3 id="videos-title">Videá na YouTube</h3>

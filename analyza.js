@@ -1,0 +1,56 @@
+import { topics } from "./data.js";
+import { rankedSources } from "./sources.js";
+
+const notes = {
+  ai: "The Batch na pravidelný prehľad, Stanford a Epoch AI na dlhšie trendy, Artificial Analysis na porovnanie modelov. Pri tvrdení o výkone otvor metodiku testu alebo pôvodnú prácu.",
+  tech: "Ars Technica a IEEE Spectrum vysvetľujú technológiu do hĺbky. The Verge a TechSpot pomáhajú pri zariadeniach. Rest of World a WIRED rozširujú pohľad na dôsledky technológií.",
+  svet: "Reuters alebo AP na prvé fakty. BBC, DW, France 24 a Al Jazeera pridávajú rôzne geografické perspektívy. Pri konflikte porovnaj viac redakcií a následne otvor špecializovanú analýzu.",
+  financie: "FT, Bloomberg a Reuters na kontext k pohybu trhu. SEC EDGAR na firemné výkazy, Morningstar na fondy a správca indexu na jeho pravidlá. Pri kotáciách sleduj menu a čas.",
+  ekonomika: "FRED na časové rady, IMF na prognózy a Eurostat s OECD na porovnanie krajín. ECB sleduj pri eurozóne a NBS pri Slovensku. Pri porovnávaní vždy skontroluj jednotku a obdobie.",
+  europa: "POLITICO a Euronews na denný prehľad. Rada EÚ, Komisia a EUR-Lex na overenie rozhodnutí a právneho stavu. Bruegel a ECFR pomáhajú pochopiť dôsledky a širšiu politiku.",
+};
+const accessNames = { free: "Voľný", mixed: "Čiastočne platený", paid: "Predplatné" };
+const format = new Intl.NumberFormat("sk-SK", { minimumFractionDigits: 1 });
+const container = document.querySelector("#analysis-sections");
+
+for (const [key, topic] of Object.entries(topics)) {
+  const section = document.createElement("section");
+  section.id = key;
+  const heading = document.createElement("h2");
+  heading.textContent = topic.name;
+  const intro = document.createElement("p");
+  intro.textContent = notes[key];
+  const panel = document.createElement("div");
+  panel.className = "panel";
+  const table = document.createElement("table");
+  table.setAttribute("aria-label", `20 zdrojov · ${topic.name}`);
+  const head = table.createTHead().insertRow();
+  for (const label of ["Zdroj", "Rating / 10", "Prístup", "Silné stránky a obmedzenia"]) {
+    const column = document.createElement("th");
+    column.scope = "col";
+    column.textContent = label;
+    head.append(column);
+  }
+  const body = table.createTBody();
+  rankedSources(key).forEach(([name, url, rating, access, review], index) => {
+    const row = body.insertRow();
+    if (index === 9) row.className = "top-cutoff";
+    const source = document.createElement("th");
+    source.scope = "row";
+    const link = document.createElement("a");
+    link.href = url;
+    link.textContent = `${index + 1}. ${name}`;
+    source.append(link);
+    row.append(source);
+    const score = row.insertCell();
+    score.className = "score";
+    score.textContent = format.format(rating);
+    row.insertCell().textContent = accessNames[access];
+    row.insertCell().textContent = review;
+  });
+  panel.append(table);
+  section.append(heading, intro, panel);
+  container.append(section);
+}
+
+document.getElementById(location.hash.slice(1))?.scrollIntoView();

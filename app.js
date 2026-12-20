@@ -1,11 +1,13 @@
 import { topics } from "./data.js";
+import { rankedSources } from "./sources.js";
+import "./markets.js";
 
 const accessLabels = {
   free: ["🔓", "Voľný"],
   mixed: ["◐", "Čiastočne platený"],
   paid: ["🔒", "Predplatné"],
 };
-const scoreFormat = new Intl.NumberFormat("sk-SK");
+const scoreFormat = new Intl.NumberFormat("sk-SK", { minimumFractionDigits: 1 });
 const nav = document.querySelectorAll("#topics a");
 const sourceList = document.querySelector("#sources");
 const videoList = document.querySelector("#videos");
@@ -45,7 +47,7 @@ function sourceRow([name, url, rating, access, description]) {
   brand.append(logo, details);
   portal.append(brand);
 
-  const score = element("td", "score", `${scoreFormat.format(rating)} / 5`);
+  const score = element("td", "score", `${scoreFormat.format(rating)} / 10`);
   const status = element("td");
   const [symbol, label] = accessLabels[access];
   const badge = element("span", `access ${access}`);
@@ -103,7 +105,8 @@ function renderTopic() {
   }
   topicTitle.textContent = topic.name;
   document.title = `${topic.name} · News Radar`;
-  sourceList.replaceChildren(...topic.sources.map(sourceRow));
+  sourceList.replaceChildren(...rankedSources(key).slice(0, 10).map(sourceRow));
+  document.querySelector("#analysis-link").href = `./analyza.html#${key}`;
   videoList.replaceChildren(...topic.videos.map(videoCard));
 }
 
