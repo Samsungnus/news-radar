@@ -161,6 +161,11 @@ function currentTopic() {
 }
 
 function renderVideos(key) {
+  document.querySelector("#video-section").hidden = topics[key].videos.length === 0;
+  if (topics[key].videos.length === 0) {
+    videoList.replaceChildren();
+    return;
+  }
   const entries = topics[key].videos.map(([author, handle, id, title, lang]) => {
     const updated = latestVideos[handle];
     if (updated && /^[\w-]{11}$/.test(updated.id) && updated.title && Number.isFinite(Date.parse(updated.published))) {

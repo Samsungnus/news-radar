@@ -132,6 +132,28 @@ export const sourcesByTopic = {
     ["European Policy Centre", "https://www.epc.eu/", 8.1, "free", "Odborné texty o európskych politikách a inštitúciách. Analytický a odporúčací formát, menej denných správ."],
     ["Agence Europe", "https://agenceurope.eu/", 8.0, "paid", "Špecializovaný servis o európskych inštitúciách a politikách. Užitočný pri sústavnom sledovaní agendy s predplatným."],
   ],
+  slovensko: [
+    ["Aktuality.sk", "https://www.aktuality.sk/", 9.5, "mixed", "Domáca politika, regióny, ekonomika a investigatíva. Časť hĺbkových textov je v prémiovej sekcii."],
+    ["Denník N", "https://dennikn.sk/", 9.4, "mixed", "Domáca politika, spoločnosť, rozhovory a vysvetľujúce články. Hĺbkové texty často vyžadujú predplatné."],
+    ["SME", "https://www.sme.sk/", 9.3, "mixed", "Všeobecné spravodajstvo, politika, regióny, kultúra a podcasty. Prístup sa líši podľa článku."],
+    ["Národná banka Slovenska", "https://nbs.sk/publikacie/", 9.2, "free", "Prognózy slovenskej ekonomiky, inflácia, finančná stabilita a analytické komentáre priamo od NBS."],
+    ["Štatistický úrad SR · DATAcube", "https://datacube.statistics.sk/", 9.1, "free", "Oficiálne tabuľky o mzdách, cenách, populácii a regiónoch. Na orientáciu pomáha poznať hľadaný ukazovateľ."],
+    ["Denník E", "https://dennikn.sk/ekonomika/", 9.0, "mixed", "Ekonomické spravodajstvo Denníka N o rozpočte, podnikaní, energiách a cenách. Časť článkov je platená."],
+    ["STVR Správy", "https://spravy.stvr.sk/", 8.9, "free", "Správy verejnoprávneho vysielateľa, regionálne reportáže a živé spravodajstvo."],
+    ["Živé.sk", "https://zive.aktuality.sk/", 8.8, "mixed", "Technológie, telekomunikácie, digitálne služby, bezpečnosť a AI v slovenskom kontexte."],
+    ["Rada pre rozpočtovú zodpovednosť", "https://www.rrz.sk/", 8.7, "free", "Hodnotenia verejných financií, rozpočtu a udržateľnosti dlhu. Špecializovaný analytický zdroj."],
+    ["Teraz.sk · TASR", "https://www.teraz.sk/", 8.6, "free", "Krátke agentúrne správy zo Slovenska, regiónov a sveta. Užitočné na rýchly prehľad."],
+    ["TREND", "https://www.trend.sk/", 8.5, "mixed", "Slovenské firmy, podnikanie, investície a hospodárska politika. Časť analýz a rebríčkov je platená."],
+    ["Demagóg.sk", "https://demagog.sk/", 8.4, "free", "Overovanie politických výrokov a virálnych tvrdení s odkazmi na dôkazy. Špecializované pokrytie."],
+    ["Zaujaloma AI", "https://zaujaloma.ai/", 8.3, "mixed", "Slovenské novinky o AI, skúšky nástrojov a praktické ukážky. Platené sú aj niektoré kurzy a formáty."],
+    ["Veda na dosah", "https://vedanadosah.cvtisr.sk/", 8.2, "free", "Popularizácia slovenskej aj zahraničnej vedy, rozhovory s výskumníkmi a vedecké podujatia."],
+    ["Šport.sk", "https://sport.aktuality.sk/", 8.1, "mixed", "Športové správy, výsledky a reportáže so slovenským ťažiskom. Časť textov môže byť prémiová."],
+    ["Investigatívne centrum Jána Kuciaka", "https://www.icjk.sk/", 8.0, "free", "Investigatívne projekty o korupcii, prepojeniach a verejnom záujme. Publikuje podľa jednotlivých káuz."],
+    ["FinStat", "https://finstat.sk/", 8.0, "mixed", "Finančné a právne dáta o slovenských firmách. Základné profily sú verejné, pokročilé nástroje platené."],
+    ["Hospodárske noviny", "https://hnonline.sk/", 7.9, "mixed", "Biznis, hospodárstvo, politika a podnikové správy. Časť obsahu patrí do predplatného."],
+    ["DSL.sk", "https://www.dsl.sk/", 7.8, "free", "Stručné technologické správy o internete, softvéri a hardvéri. Úzky, technickejší záber."],
+    ["TECHBOX", "https://www.techbox.sk/", 7.7, "free", "Spotrebná elektronika, mobily, elektromobilita a recenzie. Pri produktových textoch sleduj označenie spoluprác."],
+  ],
 };
 
 export const TOP_SOURCE_COUNT = 15;

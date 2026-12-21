@@ -23,6 +23,7 @@ a { color: #244e87; text-underline-offset: .15em; }
 .masthead :focus-visible { outline-color: #ffd1b2; }
 .dashboard { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(17rem, 1fr); align-items: start; gap: clamp(1rem, 3vw, 2rem); padding-bottom: 2rem; }
 .panel, .video-card { border: 1px solid #d0daeb; border-radius: .75rem; background: #fff; }
+.dashboard:has(#video-section[hidden]) { grid-template-columns: minmax(0, 1fr); }
 .panel { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; text-align: left; }
 thead { background: #dfe9fa; }

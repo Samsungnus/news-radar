@@ -43,4 +43,8 @@ export const topics = {
       ["Euronews", "euronews", "co7GvXa-nqk", "Správa o výbuchu v srbskej továrni", "EN"],
     ],
   },
+  slovensko: {
+    name: "Slovensko",
+    videos: [],
+  },
 };

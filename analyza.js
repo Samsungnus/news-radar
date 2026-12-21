@@ -8,12 +8,15 @@ const notes = {
   financie: "FT, Bloomberg a Reuters na kontext k pohybu trhu. SEC EDGAR na firemné výkazy, Morningstar na fondy a správca indexu na jeho pravidlá. Pri kotáciách sleduj menu a čas.",
   ekonomika: "FRED na časové rady, IMF na prognózy a Eurostat s OECD na porovnanie krajín. ECB sleduj pri eurozóne a NBS pri Slovensku. Pri porovnávaní vždy skontroluj jednotku a obdobie.",
   europa: "POLITICO a Euronews na denný prehľad. Rada EÚ, Komisia a EUR-Lex na overenie rozhodnutí a právneho stavu. Bruegel a ECFR pomáhajú pochopiť dôsledky a širšiu politiku.",
+  slovensko: "Aktuality, Denník N a SME na domáce dianie. NBS, RRZ a DATAcube na overovanie čísel. Živé.sk a Zaujaloma AI pokrývajú technológie, Demagóg overuje verejné výroky a Veda na dosah vysvetľuje výskum.",
 };
 const accessNames = { free: "Voľný", mixed: "Čiastočne platený", paid: "Predplatné" };
 const format = new Intl.NumberFormat("sk-SK", { minimumFractionDigits: 1 });
 const container = document.querySelector("#analysis-sections");
 
-for (const [key, topic] of Object.entries(topics)) {
+for (const tab of document.querySelectorAll(".analysis-nav a")) {
+  const key = tab.hash.slice(1);
+  const topic = topics[key];
   const section = document.createElement("section");
   section.id = key;
   const heading = document.createElement("h2");
@@ -23,7 +26,8 @@ for (const [key, topic] of Object.entries(topics)) {
   const panel = document.createElement("div");
   panel.className = "panel";
   const table = document.createElement("table");
-  table.setAttribute("aria-label", `20 zdrojov · ${topic.name}`);
+  const sources = rankedSources(key);
+  table.setAttribute("aria-label", `${sources.length} zdrojov · ${topic.name}`);
   const head = table.createTHead().insertRow();
   for (const label of ["Zdroj", "Rating / 10", "Prístup", "Silné stránky a obmedzenia"]) {
     const column = document.createElement("th");
@@ -32,7 +36,7 @@ for (const [key, topic] of Object.entries(topics)) {
     head.append(column);
   }
   const body = table.createTBody();
-  rankedSources(key).forEach(([name, url, rating, access, review], index) => {
+  sources.forEach(([name, url, rating, access, review], index) => {
     const row = body.insertRow();
     if (index === TOP_SOURCE_COUNT - 1) row.className = "top-cutoff";
     const source = document.createElement("th");
