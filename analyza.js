@@ -6,7 +6,9 @@ const notes = {
   tech: "Ars Technica a IEEE Spectrum vysvetľujú technológiu do hĺbky. The Verge a TechSpot pomáhajú pri zariadeniach. Rest of World a WIRED rozširujú pohľad na dôsledky technológií.",
   svet: "Reuters alebo AP na prvé fakty. BBC, DW, France 24 a Al Jazeera pridávajú rôzne geografické perspektívy. Pri konflikte porovnaj viac redakcií a následne otvor špecializovanú analýzu.",
   financie: "FT, Bloomberg a Reuters na kontext k pohybu trhu. SEC EDGAR na firemné výkazy, Morningstar na fondy a správca indexu na jeho pravidlá. Pri kotáciách sleduj menu a čas.",
-  ekonomika: "FRED na časové rady, IMF na prognózy a Eurostat s OECD na porovnanie krajín. ECB sleduj pri eurozóne a NBS pri Slovensku. Pri porovnávaní vždy skontroluj jednotku a obdobie.",
+  games: "Eurogamer a Sector na denné správy a recenzie, PC Gamer na PC a Digital Foundry na výkon. SteamDB sleduj pri cenách a aktualizáciách, GamesIndustry.biz pri dianí v štúdiách.",
+  science: "Nature a Science na nové výsledky, Quanta a Vedátor na vysvetlenia. Pri titulkoch z tlačových správ otvor pôvodnú štúdiu a over, či už prešla recenziou.",
+  ekonomika: "FRED a Eurostat na makrodáta, IMF na prognózy, NBS na Slovensko. Financial Times pokrýva firmy, Sifted európske startupy a Crunchbase News investičné kolá.",
   europa: "POLITICO a Euronews na denný prehľad. Rada EÚ, Komisia a EUR-Lex na overenie rozhodnutí a právneho stavu. Bruegel a ECFR pomáhajú pochopiť dôsledky a širšiu politiku.",
   slovensko: "Aktuality, Denník N a SME na domáce dianie. NBS, RRZ a DATAcube na overovanie čísel. Živé.sk a Zaujaloma AI pokrývajú technológie, Demagóg overuje verejné výroky a Veda na dosah vysvetľuje výskum.",
 };

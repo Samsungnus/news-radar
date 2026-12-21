@@ -15,6 +15,14 @@ export const topics = {
       ["Technology Connections", "TechnologyConnections", "I1rlK3BKmyA", "Ako obstáli alkalické batérie", "EN"],
     ],
   },
+  games: {
+    name: "Games",
+    videos: [],
+  },
+  science: {
+    name: "Science",
+    videos: [],
+  },
   svet: {
     name: "Svet",
     videos: [
@@ -30,7 +38,7 @@ export const topics = {
     ],
   },
   ekonomika: {
-    name: "Ekonomika",
+    name: "Ekonomika a Business",
     videos: [
       ["The Economist", "TheEconomist", "VTf3PI3Gips", "Vplyv vojny na ruskú ekonomiku", "EN"],
       ["Economics Explained", "EconomicsExplained", "T0RtxzsT9j8", "Japonsko a jeho reakcia na infláciu", "EN"],
