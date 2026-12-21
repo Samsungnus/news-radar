@@ -49,6 +49,7 @@ jobs:
           cp *.html *.js styles.css site/
           if test -s spx.json; then cp spx.json site/; fi
           if test -s latest-videos.json; then cp latest-videos.json site/; fi
+          node scripts/version-assets.mjs site "$GITHUB_SHA"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

@@ -185,7 +185,9 @@ function renderTopic() {
   }
   topicTitle.textContent = topic.name;
   document.title = `${topic.name} · News Radar`;
-  sourceList.replaceChildren(...rankedSources(key).slice(0, TOP_SOURCE_COUNT).map(sourceRow));
+  const rows = rankedSources(key).slice(0, TOP_SOURCE_COUNT).map(sourceRow);
+  sourceList.replaceChildren(...rows);
+  document.querySelector("#sources-title").textContent = `Top ${rows.length} zdrojov`;
   document.querySelector("#analysis-link").href = `./analyza.html#${key}`;
   renderVideos(key);
 }
