@@ -1,6 +1,7 @@
 import { extraSources } from "./extra-sources.js";
 import { creativeSources } from "./creative-tools.js";
 import { browserGames } from "./browser-games.js";
+import { curatedSources } from "./curated-sources.js";
 
 // [Name, URL, rating from 0–10, access, editorial assessment]
 export const sourcesByTopic = {
@@ -316,11 +317,8 @@ export const sourcesByTopic = {
   ],
 };
 
-export function sourceDisplayLimit(key) {
-  if (key === "ai_create" || key === "games") return 50;
-  return key === "ine" ? 30 : 15;
-}
+export const sourceDisplayLimit = 50;
 
 export function rankedSources(key) {
-  return [...sourcesByTopic[key]].sort((left, right) => right[2] - left[2]);
+  return [...sourcesByTopic[key], ...(curatedSources[key] ?? [])].sort((left, right) => right[2] - left[2]);
 }

@@ -47,7 +47,7 @@ for (const tab of document.querySelectorAll(".analysis-nav a")) {
   const body = table.createTBody();
   sources.forEach(([name, url, rating, access, review], index) => {
     const row = body.insertRow();
-    if (sourceDisplayLimit(key) < sources.length && index === sourceDisplayLimit(key) - 1) row.className = "top-cutoff";
+    if (sourceDisplayLimit < sources.length && index === sourceDisplayLimit - 1) row.className = "top-cutoff";
     const source = document.createElement("th");
     source.scope = "row";
     const link = document.createElement("a");

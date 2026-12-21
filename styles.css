@@ -57,7 +57,19 @@ a { color: #244e87; text-underline-offset: .15em; }
 .network-links a { font-weight: 650; overflow-wrap: anywhere; }
 .network-links p { margin: .15rem 0 0; color: #475773; font-size: .88rem; }
 .panel, .video-card { border: 1px solid #d0daeb; border-radius: .75rem; background: #fff; }
-.dashboard:has(#video-section[hidden]) { grid-template-columns: minmax(0, 1fr); }
+.dashboard:has(#video-section[hidden]):has(#topic-picks[hidden]) { grid-template-columns: minmax(0, 1fr); }
+.dashboard > section { min-width: 0; }
+.source-filters { display: flex; flex-wrap: wrap; align-items: end; gap: .45rem .8rem; margin-block: .25rem .65rem; }
+.source-filters label { font-size: .79rem; }
+.source-filters select, .action-button { color: #20365a; background: #fff; border: 1px solid #aebed9; border-radius: .45rem; font: inherit; padding: .3rem .5rem; }
+.action-button { margin-top: .5rem; font-size: .85rem; cursor: pointer; }
+.action-button:hover { background: #dfe9fa; }
+.pick-list { margin: 0; padding: .1rem .85rem; list-style: none; }
+.pick-list li { padding: .56rem 0; }
+.pick-list li + li { border-top: 1px solid #e1e8f2; }
+.pick-list a { font-weight: 650; }
+#video-picks:not(:empty) { margin-top: 1rem; }
+.pick-list p, .network-links .network-meta { margin: .15rem 0 0; color: #475773; font-size: .78rem; }
 .panel { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; text-align: left; }
 thead { background: #dfe9fa; }

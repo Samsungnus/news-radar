@@ -95,19 +95,31 @@
           <a id="analysis-link" href="./analyza.html">Porovnanie zdrojov ↗</a>
         </div>
         <p id="games-note" class="note games-note" hidden>25 webov s hraním v prehliadači označuje odkaz „Hrať“. Ďalších 25 pokrýva správy, recenzie a nástroje pre hráčov.</p>
+        <div class="source-filters" aria-label="Filtre zdrojov">
+          <label>Typ zdroja <select id="source-filter"></select></label>
+          <label id="price-filter-wrap" hidden>Dostupnosť <select id="price-filter"><option value="">Všetky</option><option value="free">Zadarmo online</option><option value="local">Lokálne bez predplatného</option><option value="paid">Platené</option></select></label>
+          <label id="source-order-wrap" hidden>Zoradiť <select id="source-order"><option value="">Podľa ratingu</option><option value="price">Od najnižšej ceny</option></select></label>
+        </div>
         <div class="panel">
           <table class="ranking-table" aria-describedby="rating-note">
             <thead><tr><th scope="col">Portál</th><th scope="col">Rating</th><th scope="col" class="icon-cell">Prístup</th><th scope="col" class="icon-cell">Krajina</th><th scope="col" id="price-column" hidden>Cena / mes.</th><th scope="col">Link</th></tr></thead>
             <tbody id="sources"></tbody>
           </table>
         </div>
+        <p id="source-empty" class="note" role="status" hidden>Tomuto výberu nezodpovedá žiadny zdroj.</p>
+        <button id="source-more" class="action-button" type="button" aria-controls="sources" aria-expanded="false" hidden></button>
         <p id="rating-note" class="note">Rating 0–10 je redakčný. Prístup: 🔓 voľný · ◐ čiastočne platený · 🔒 predplatné. Vlajka označuje pôvod zdroja, 🌐 medzinárodný zdroj.</p>
         <p id="price-note" class="note" hidden>0 USD znamená bezplatný plán aj s limitmi alebo lokálne používanie bez predplatného. Platené ceny sú orientačne v USD pri mesačnej fakturácii. Daň, regionálna cena či extra kredity sa môžu líšiť. Kliknutím na sumu otvoríš cenník.</p>
+      </section>
+      <section id="topic-picks" aria-labelledby="picks-title" hidden>
+        <h3 id="picks-title"></h3>
+        <div id="picks-content"></div>
       </section>
       <section id="video-section" aria-labelledby="videos-title">
         <h3 id="videos-title">Videá na YouTube</h3>
         <div id="videos" class="videos"></div>
         <p id="video-note" class="note">Vybrané videá. Ďalšie nájdeš na odkaze „Kanál“.</p>
+        <div id="video-picks"></div>
       </section>
     </div>
     <div class="networks-dashboard" id="networks-view" hidden>

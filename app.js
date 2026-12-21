@@ -3,6 +3,8 @@ import { browserGameUrls } from "./browser-games.js";
 import { networkGroups, networks } from "./networks.js";
 import { rankedSources, sourceDisplayLimit } from "./sources.js";
 import { sourceCountry } from "./source-countries.js";
+import { topicFilters } from "./topic-filters.js";
+import { appPlatforms, podcastEpisodes, topicPicks } from "./topic-picks.js";
 import "./markets.js";
 import "./weather.js";
 
@@ -19,9 +21,14 @@ const sourceList = document.querySelector("#sources");
 const videoList = document.querySelector("#videos");
 const topicTitle = document.querySelector("#topic-title");
 const videoNote = document.querySelector("#video-note");
+const sourceFilter = document.querySelector("#source-filter");
+const priceFilter = document.querySelector("#price-filter");
+const sourceOrder = document.querySelector("#source-order");
+const sourceMore = document.querySelector("#source-more");
 const sourceDetail = document.querySelector("#source-detail");
 const videoDate = new Intl.DateTimeFormat("sk-SK", { dateStyle: "medium", timeZone: "Europe/Bratislava" });
 let latestVideos = {};
+let showAllSources = false;
 let detailTrigger = null;
 let detailPinned = false;
 let closeDetailTimer;
@@ -217,6 +224,17 @@ function renderNetworks(key) {
       const link = externalLink(url, name, `Otvoriť ${name} v novej karte`);
       const info = element("div", "network-info");
       info.append(link, element("p", "", description));
+      const episodes = index === 1 && podcastEpisodes[url];
+      if (episodes) {
+        const extra = element("p", "network-meta");
+        extra.append(externalLink(episodes, "Najnovšie epizódy ↗", `Najnovšie epizódy – ${name}`));
+        info.append(extra);
+      }
+      const platform = index === 3 && appPlatforms[url];
+      if (platform) info.append(element("p", "network-meta", platform));
+      if (index === 2 && /^Verejn[áéý]/i.test(description)) {
+        info.append(element("p", "network-meta", "Verejne čitateľné"));
+      }
       item.append(siteIcon(name, url, "logo network-icon"), info);
       list.append(item);
     }
@@ -246,6 +264,82 @@ function renderVideos(key) {
     : "Ručne vybrané videá. Ďalšie nájdeš na odkaze „Kanál“.";
 }
 
+function renderPicks(key) {
+  const section = document.querySelector("#topic-picks");
+  const videoPicks = document.querySelector("#video-picks");
+  const selection = topicPicks[key];
+  const hasVideos = topics[key].videos.length > 0;
+  section.hidden = !selection || hasVideos;
+  videoPicks.replaceChildren();
+  if (!selection) return;
+  const [title, entries] = selection;
+  const content = hasVideos ? videoPicks : document.querySelector("#picks-content");
+  if (!hasVideos) document.querySelector("#picks-title").textContent = title;
+  const list = element("ul", "panel pick-list");
+  const items = entries.map(([name, url, description]) => {
+    const item = element("li");
+    item.append(externalLink(url, name, `Otvoriť ${name} v novej karte`), element("p", "", description));
+    return item;
+  });
+  list.append(...items);
+  content.replaceChildren(list);
+  if (hasVideos) content.prepend(element("h3", "", title));
+  if (key === "fun") {
+    const surprise = element("button", "action-button", "Prekvap ma");
+    surprise.type = "button";
+    const name = element("p", "note");
+    name.setAttribute("role", "status");
+    let previous = -1;
+    surprise.addEventListener("click", () => {
+      const pool = items.filter((_, index) => index !== previous);
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
+      previous = items.indexOf(chosen);
+      name.replaceChildren(chosen.querySelector("a").cloneNode(true));
+    });
+    content.append(surprise, name);
+  }
+}
+
+function configureSourceFilters(key) {
+  const groups = Object.keys(topicFilters[key]);
+  if (key === "games") groups.unshift("Hrať", "Čítať");
+  sourceFilter.replaceChildren(new Option("Všetky", ""), ...groups.map(group => new Option(group)));
+  priceFilter.value = "";
+  sourceOrder.value = "";
+  showAllSources = false;
+  document.querySelector("#price-filter-wrap").hidden = key !== "ai_create";
+  document.querySelector("#source-order-wrap").hidden = key !== "ai_create";
+}
+
+function renderSources() {
+  const { key } = currentView();
+  const filter = sourceFilter.value;
+  const price = priceFilter.value;
+  let matches = rankedSources(key);
+  if (filter === "Hrať" || filter === "Čítať") {
+    matches = matches.filter(([, url]) => browserGameUrls.has(url) === (filter === "Hrať"));
+  } else if (filter) {
+    const names = new Set(topicFilters[key][filter]);
+    matches = matches.filter(([name]) => names.has(name));
+  }
+  if (key === "ai_create" && price) {
+    matches = matches.filter(row => price === "paid" ? row[5].amount > 0 : row[5].mode === price);
+  }
+  if (key === "ai_create" && sourceOrder.value === "price") {
+    matches.sort((left, right) => left[5].amount - right[5].amount);
+  }
+  const compactLimit = 15;
+  const available = Math.min(matches.length, sourceDisplayLimit);
+  const visible = matches.slice(0, showAllSources ? available : compactLimit);
+  const filtered = Boolean(filter || price || sourceOrder.value);
+  document.querySelector("#sources-title").textContent = filtered ? `Výber · ${available}` : `Top ${available} zdrojov`;
+  sourceList.replaceChildren(...visible.map(sourceRow));
+  document.querySelector("#source-empty").hidden = available !== 0;
+  sourceMore.hidden = available <= compactLimit;
+  sourceMore.setAttribute("aria-expanded", String(showAllSources));
+  sourceMore.textContent = showAllSources ? `Zobraziť prvých ${compactLimit}` : `Zobraziť všetkých ${available}`;
+}
+
 function renderTopic() {
   closeSourceDetail();
   const { key, isNetworks } = currentView();
@@ -273,16 +367,28 @@ function renderTopic() {
     renderNetworks(key);
     return;
   }
-  const rows = rankedSources(key).slice(0, sourceDisplayLimit(key)).map(sourceRow);
+  configureSourceFilters(key);
   document.querySelector("#price-column").hidden = key !== "ai_create";
   document.querySelector("#price-note").hidden = key !== "ai_create";
   document.querySelector("#games-note").hidden = key !== "games";
-  sourceList.replaceChildren(...rows);
-  document.querySelector("#sources-title").textContent = `Top ${rows.length} zdrojov`;
+  renderSources();
   document.querySelector("#analysis-link").href = `./analyza.html#${key}`;
   renderVideos(key);
+  renderPicks(key);
 }
 
+for (const control of [sourceFilter, priceFilter, sourceOrder]) {
+  control.addEventListener("change", () => {
+    closeSourceDetail();
+    showAllSources = false;
+    renderSources();
+  });
+}
+sourceMore.addEventListener("click", () => {
+  closeSourceDetail();
+  showAllSources = !showAllSources;
+  renderSources();
+});
 window.addEventListener("hashchange", renderTopic);
 window.addEventListener("resize", closeSourceDetail);
 window.addEventListener("scroll", closeSourceDetail, { capture: true, passive: true });
