@@ -27,6 +27,20 @@ a { color: #244e87; text-underline-offset: .15em; }
 :focus-visible { outline: 3px solid #3c65a5; outline-offset: 3px; }
 .masthead :focus-visible { outline-color: #ffd1b2; }
 .dashboard { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(17rem, 1fr); align-items: start; gap: clamp(1rem, 3vw, 2rem); padding-bottom: 2rem; }
+.topic-header { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem 1rem; padding-block: 1rem .7rem; }
+.topic-header h2 { margin: 0; }
+.view-switch a { background: white; color: #244e87; border-color: #b6c6df; font-size: .9rem; }
+.view-switch a:hover, .view-switch a[aria-current] { background: #ffd1b2; border-color: #ffd1b2; color: #33243b; }
+.dashboard[hidden], .networks-dashboard[hidden] { display: none; }
+.networks-dashboard { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 4fr); padding-bottom: 2rem; }
+.network-grid { grid-column: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+.network-card { min-width: 0; border: 1px solid #d0daeb; border-radius: .75rem; background: white; overflow: hidden; }
+.network-card h3 { margin: 0; padding: .7rem .9rem; background: #dfe9fa; }
+.network-links { margin: 0; padding: .15rem .9rem; list-style: none; }
+.network-links li { padding: .55rem 0; }
+.network-links li + li { border-top: 1px solid #e1e8f2; }
+.network-links a { font-weight: 650; overflow-wrap: anywhere; }
+.network-links p { margin: .15rem 0 0; color: #475773; font-size: .88rem; }
 .panel, .video-card { border: 1px solid #d0daeb; border-radius: .75rem; background: #fff; }
 .dashboard:has(#video-section[hidden]) { grid-template-columns: minmax(0, 1fr); }
 .panel { overflow-x: auto; }
@@ -91,10 +105,13 @@ td:last-child { white-space: nowrap; }
   body:has(.markets) .masthead .shell { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "topics" "markets"; }
 }
 @media (max-width: 48rem) {
+  .networks-dashboard { grid-template-columns: minmax(0, 1fr); }
+  .network-grid { grid-column: 1; }
   .dashboard { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
   .videos { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
 }
 @media (max-width: 30rem) {
+  .network-grid { grid-template-columns: minmax(0, 1fr); }
   .shell { padding-inline: .75rem; }
   th, td { padding: .65rem .38rem; }
   .brand { gap: .35rem; }

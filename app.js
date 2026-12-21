@@ -1,4 +1,5 @@
 import { topics } from "./data.js";
+import { networkGroups, networks } from "./networks.js";
 import { rankedSources, sourceDisplayLimit } from "./sources.js";
 import "./markets.js";
 
@@ -155,9 +156,28 @@ function videoCard([author, handle, id, label, lang, published]) {
   return card;
 }
 
-function currentTopic() {
-  const requested = location.hash.slice(1);
-  return Object.hasOwn(topics, requested) ? requested : "ai";
+function currentView() {
+  const [requested, view] = location.hash.slice(1).split("/");
+  return {
+    key: Object.hasOwn(topics, requested) ? requested : "ai",
+    isNetworks: view === "networks",
+  };
+}
+
+function renderNetworks(key) {
+  const groups = networks[key].map((entries, index) => {
+    const card = element("section", "network-card");
+    const heading = element("h3", "", networkGroups[index]);
+    const list = element("ul", "network-links");
+    for (const [name, url, description] of entries) {
+      const item = element("li");
+      item.append(externalLink(url, name + " ↗", `Otvoriť ${name} v novej karte`), element("p", "", description));
+      list.append(item);
+    }
+    card.append(heading, list);
+    return card;
+  });
+  document.querySelector("#network-groups").replaceChildren(...groups);
 }
 
 function renderVideos(key) {
@@ -182,14 +202,31 @@ function renderVideos(key) {
 
 function renderTopic() {
   closeSourceDetail();
-  const key = currentTopic();
+  const { key, isNetworks } = currentView();
   const topic = topics[key];
   for (const link of nav) {
-    if (link.hash === `#${key}`) link.setAttribute("aria-current", "true");
+    const topicKey = link.hash.slice(1).split("/")[0];
+    link.hash = topicKey + (isNetworks ? "/networks" : "");
+    if (topicKey === key) link.setAttribute("aria-current", "true");
     else link.removeAttribute("aria-current");
   }
   topicTitle.textContent = topic.name;
-  document.title = `${topic.name} · News Radar`;
+  document.title = `${topic.name}${isNetworks ? " · Networks" : ""} · News Radar`;
+  const portalsLink = document.querySelector("#portals-link");
+  const networksLink = document.querySelector("#networks-link");
+  portalsLink.hash = key;
+  networksLink.hash = key + "/networks";
+  const activeLink = isNetworks ? networksLink : portalsLink;
+  const inactiveLink = isNetworks ? portalsLink : networksLink;
+  activeLink.setAttribute("aria-current", "true");
+  inactiveLink.removeAttribute("aria-current");
+  document.querySelector("#portals-view").hidden = isNetworks;
+  document.querySelector("#networks-view").hidden = !isNetworks;
+  if (isNetworks) {
+    videoList.replaceChildren();
+    renderNetworks(key);
+    return;
+  }
   const rows = rankedSources(key).slice(0, sourceDisplayLimit(key)).map(sourceRow);
   sourceList.replaceChildren(...rows);
   document.querySelector("#sources-title").textContent = `Top ${rows.length} zdrojov`;
@@ -215,6 +252,7 @@ fetch("./latest-videos.json", { cache: "no-cache" })
   .then(feed => {
     if (!feed?.videos) return;
     latestVideos = feed.videos;
-    if (!videoList.querySelector("iframe")) renderVideos(currentTopic());
+    const { key, isNetworks } = currentView();
+    if (!isNetworks && !videoList.querySelector("iframe")) renderVideos(key);
   })
   .catch(() => { /* Keep the curated videos if the feed is unavailable. */ });
