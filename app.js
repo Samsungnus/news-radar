@@ -1,6 +1,7 @@
 import { topics } from "./data.js";
 import { networkGroups, networks } from "./networks.js";
 import { rankedSources, sourceDisplayLimit } from "./sources.js";
+import { sourceCountry } from "./source-countries.js";
 import "./markets.js";
 
 const accessLabels = {
@@ -107,16 +108,33 @@ function sourceRow([name, url, rating, access, review]) {
   portal.append(brand);
 
   const score = element("td", "score", `${scoreFormat.format(rating)} / 10`);
-  const status = element("td");
+  const status = element("td", "icon-cell");
   const [symbol, label] = accessLabels[access];
-  const badge = element("span", `access ${access}`);
-  const marker = element("span", "access-icon", symbol);
-  marker.setAttribute("aria-hidden", "true");
-  badge.append(marker, document.createTextNode(label));
+  const badge = element("span", `access access-icon ${access}`, symbol);
+  badge.title = label;
+  badge.setAttribute("role", "img");
+  badge.setAttribute("aria-label", label);
   status.append(badge);
+  const country = element("td", "icon-cell");
+  const region = sourceCountry(url);
+  if (region.code === "INT") {
+    const globe = element("span", "country-globe", "🌐");
+    globe.title = region.label;
+    globe.setAttribute("role", "img");
+    globe.setAttribute("aria-label", region.label);
+    country.append(globe);
+  } else {
+    const flag = element("img", "country-flag");
+    flag.alt = region.label;
+    flag.title = region.label;
+    flag.loading = "lazy";
+    flag.addEventListener("error", () => flag.replaceWith(document.createTextNode(region.code)), { once: true });
+    flag.src = `https://flagcdn.com/w40/${region.code.toLowerCase()}.png`;
+    country.append(flag);
+  }
   const visit = element("td");
   visit.append(externalLink(url, "Web ↗", `Otvoriť ${name} v novej karte`));
-  row.append(portal, score, status, visit);
+  row.append(portal, score, status, country, visit);
   return row;
 }
 

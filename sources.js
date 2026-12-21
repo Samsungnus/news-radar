@@ -1,5 +1,8 @@
+import { extraSources } from "./extra-sources.js";
+
 // [Name, URL, rating from 0–10, access, editorial assessment]
 export const sourcesByTopic = {
+  ...extraSources,
   ai: [
     ["The Batch", "https://www.deeplearning.ai/the-batch", 9.6, "free", "Výber výskumu, produktov a priemyselných správ raz za týždeň. Dobrá prvá zastávka; pri rýchlych oznámeniach má týždenný odstup."],
     ["Stanford AI Index", "https://hai.stanford.edu/ai-index", 9.5, "free", "Výročná správa s metodikou o výkone modelov, investíciách a používaní AI. Výborná na trendy; aktualizuje sa najmä ročne."],
@@ -23,6 +26,7 @@ export const sourcesByTopic = {
     ["AI Now Institute", "https://ainowinstitute.org/", 8.0, "free", "Analýzy koncentrácie moci, infraštruktúry a regulácie AI. Perspektíva výskumného inštitútu zameraného na verejné politiky."],
   ],
   tech: [
+    ["Hacker News", "https://news.ycombinator.com/", 9.15, "free", "Komunitný výber technologických článkov, projektov a diskusií. Užitočné najmä komentáre s priamou skúsenosťou; kvalita príspevkov sa líši."],
     ["Ars Technica", "https://arstechnica.com/", 9.6, "mixed", "Detailné technické vysvetlenia a testy softvéru, hardvéru a bezpečnosti. Najsilnejšie pri otázke, ako niečo funguje."],
     ["MIT Technology Review", "https://www.technologyreview.com/", 9.5, "mixed", "Reportáže o vznikajúcich technológiách s vedeckým a spoločenským kontextom. Menej vhodné na nákupné recenzie."],
     ["IEEE Spectrum", "https://spectrum.ieee.org/", 9.4, "free", "Inžiniersky pohľad na čipy, robotiku, energetiku a telekomunikácie. Technickejšie než bežné denné správy."],

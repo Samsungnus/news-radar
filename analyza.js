@@ -2,6 +2,9 @@ import { topics } from "./data.js";
 import { rankedSources, sourceDisplayLimit } from "./sources.js";
 
 const notes = {
+  ai_programmer: "Editory, agenti, dokumentácia, lokálne modely a diskusie vývojárov na praktické programovanie s AI.",
+  ai_create: "Nástroje na obrázky, video, hudbu a hlas. Pri použití výstupu vo verejnom projekte si over licenčné podmienky konkrétnej služby.",
+  lifehacks: "Pätnásť priamych odkazov na praktické návody a služby pre život na Slovensku.",
   ai: "The Batch na pravidelný prehľad, Stanford a Epoch AI na dlhšie trendy, Artificial Analysis na porovnanie modelov. Pri tvrdení o výkone otvor metodiku testu alebo pôvodnú prácu.",
   tech: "Ars Technica a IEEE Spectrum vysvetľujú technológiu do hĺbky. The Verge a TechSpot pomáhajú pri zariadeniach. Rest of World a WIRED rozširujú pohľad na dôsledky technológií.",
   svet: "Reuters alebo AP na prvé fakty. BBC, DW, France 24 a Al Jazeera pridávajú rôzne geografické perspektívy. Pri konflikte porovnaj viac redakcií a následne otvor špecializovanú analýzu.",

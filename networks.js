@@ -2,6 +2,73 @@
 export const networkGroups = ["YouTube kanály", "Podcasty", "Komunity", "Tools & Apps"];
 
 export const networks = {
+  ai_programmer: [
+    [
+      ["GitHub", "https://www.youtube.com/@GitHub", "Ukážky GitHub Copilota a vývojárske pracovné postupy."],
+      ["Visual Studio Code", "https://www.youtube.com/@code", "Návody k editoru, rozšíreniam a AI nástrojom."],
+      ["Fireship", "https://www.youtube.com/@Fireship", "Krátke prehľady vývojárskych trendov."],
+    ],
+    [
+      ["Latent Space", "https://www.latent.space/podcast", "Rozhovory o stavbe aplikácií s modelmi."],
+      ["Practical AI", "https://practicalai.fm/", "Praktická integrácia AI do produktov."],
+      ["Changelog", "https://changelog.com/podcast", "Rozhovory o otvorenom softvéri a vývojárskych nástrojoch."],
+    ],
+    [
+      ["Hacker News", "https://news.ycombinator.com/", "Verejné diskusie vývojárov a ukážky projektov."],
+      ["GitHub Community", "https://github.com/orgs/community/discussions", "Verejné otázky k GitHubu, automatizácii a Copilotu."],
+      ["Hugging Face Forums", "https://discuss.huggingface.co/", "Verejné diskusie o modeloch a ich integrácii."],
+    ],
+    [
+      ["Codex", "https://openai.com/codex/", "Agent na prácu s kódom a testami."],
+      ["Aider", "https://aider.chat/", "AI pomocník do terminálu."],
+      ["Ollama", "https://ollama.com/", "Lokálne spúšťanie otvorených modelov."],
+    ],
+  ],
+  ai_create: [
+    [
+      ["Adobe Creative Cloud", "https://www.youtube.com/@AdobeCreativeCloud", "Oficiálne kreatívne ukážky a návody."],
+      ["Runway", "https://www.youtube.com/@RunwayML", "Ukážky generovaného videa a filmových postupov."],
+      ["Canva", "https://www.youtube.com/@Canva", "Návody na grafiku, prezentácie a krátke videá."],
+    ],
+    [
+      ["Creative Pep Talk", "https://www.creativepeptalk.com/", "Rozhovory a cvičenia k tvorivej praxi."],
+      ["The Futur", "https://thefutur.com/podcast", "Dizajn, tvorivá kariéra a práca s klientmi."],
+      ["Hard Fork", "https://www.nytimes.com/column/hard-fork", "Kontext k nástrojom AI a ich dopadu na médiá."],
+    ],
+    [
+      ["ComfyUI · GitHub Discussions", "https://github.com/Comfy-Org/ComfyUI/discussions", "Verejné diskusie k pracovným postupom ComfyUI."],
+      ["r/StableDiffusion", "https://www.reddit.com/r/StableDiffusion/", "Verejné príklady, návody a diskusie o generovaní obrazov."],
+      ["Adobe Firefly Community", "https://community.adobe.com/t5/adobe-firefly/ct-p/ct-firefly", "Verejné otázky a ukážky práce s Firefly."],
+    ],
+    [
+      ["Firefly", "https://www.adobe.com/products/firefly.html", "Tvorba a úprava obrázkov a videa."],
+      ["Runway", "https://runway.com/", "Generovanie a editácia videa."],
+      ["Suno", "https://suno.com/", "Hudobné skice a skladby z textu."],
+      ["ElevenLabs", "https://elevenlabs.io/", "Syntéza reči, zvuk a dabing."],
+    ],
+  ],
+  lifehacks: [
+    [
+      ["5peňazí – NBS", "https://www.youtube.com/channel/UC_bYPwJ2_xkiW5sq0VoA3uA", "Finančná gramotnosť a spotrebiteľské témy."],
+      ["iFixit", "https://www.youtube.com/@iFixitYourself", "Rozoberanie zariadení a praktické opravy."],
+      ["This Old House", "https://www.youtube.com/@thisoldhouse", "Názorné postupy pri údržbe a opravách doma."],
+    ],
+    [
+      ["Moje peniaze · Pravda", "https://ideopeniaze.podbean.com/", "Slovenský podcast o rozpočte, bývaní a finančných rozhodnutiach."],
+      ["Dobré ráno · SME", "https://podcasty.sme.sk/c/dobre-rano", "Kontext k zmenám a udalostiam, ktoré ovplyvňujú život na Slovensku."],
+      ["The Indicator", "https://podcasts.apple.com/us/podcast/the-indicator-from-planet-money/id1320118593", "Krátke príbehy o ekonomike každodenného života."],
+    ],
+    [
+      ["r/Slovakia", "https://www.reddit.com/r/Slovakia/", "Verejné diskusie o každodenných otázkach na Slovensku."],
+      ["Odkaz pre starostu", "https://www.odkazprestarostu.sk/", "Verejné podnety k problémom v obciach a mestách."],
+      ["Repair Café", "https://www.repaircafe.org/en/", "Sieť dobrovoľníkov a verejný rozcestník opravární."],
+    ],
+    [
+      ["CP.sk", "https://cp.sk/vlakbusmhd/spojenie/", "Vyhľadávanie vlakov, autobusov a MHD."],
+      ["Slovensko.sk", "https://www.slovensko.sk/", "Štátne elektronické služby a návody k vybavovaniu."],
+      ["eZnamka", "https://eznamka.sk/sk/", "Oficiálne služby pre diaľničné známky."],
+    ],
+  ],
   ai: [
     [
       ["Zaujaloma AI", "https://www.youtube.com/@zaujalo-ma", "Slovenské novinky a praktické ukážky nástrojov."],
