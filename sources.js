@@ -134,6 +134,8 @@ export const sourcesByTopic = {
   ],
 };
 
+export const TOP_SOURCE_COUNT = 15;
+
 export function rankedSources(key) {
   return [...sourcesByTopic[key]].sort((left, right) => right[2] - left[2]);
 }

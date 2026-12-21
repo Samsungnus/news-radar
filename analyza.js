@@ -1,5 +1,5 @@
 import { topics } from "./data.js";
-import { rankedSources } from "./sources.js";
+import { rankedSources, TOP_SOURCE_COUNT } from "./sources.js";
 
 const notes = {
   ai: "The Batch na pravidelný prehľad, Stanford a Epoch AI na dlhšie trendy, Artificial Analysis na porovnanie modelov. Pri tvrdení o výkone otvor metodiku testu alebo pôvodnú prácu.",
@@ -34,7 +34,7 @@ for (const [key, topic] of Object.entries(topics)) {
   const body = table.createTBody();
   rankedSources(key).forEach(([name, url, rating, access, review], index) => {
     const row = body.insertRow();
-    if (index === 9) row.className = "top-cutoff";
+    if (index === TOP_SOURCE_COUNT - 1) row.className = "top-cutoff";
     const source = document.createElement("th");
     source.scope = "row";
     const link = document.createElement("a");

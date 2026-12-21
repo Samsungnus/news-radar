@@ -1,5 +1,5 @@
 import { topics } from "./data.js";
-import { rankedSources } from "./sources.js";
+import { rankedSources, TOP_SOURCE_COUNT } from "./sources.js";
 import "./markets.js";
 
 const accessLabels = {
@@ -13,8 +13,49 @@ const sourceList = document.querySelector("#sources");
 const videoList = document.querySelector("#videos");
 const topicTitle = document.querySelector("#topic-title");
 const videoNote = document.querySelector("#video-note");
+const sourceDetail = document.querySelector("#source-detail");
 const videoDate = new Intl.DateTimeFormat("sk-SK", { dateStyle: "medium", timeZone: "Europe/Bratislava" });
 let latestVideos = {};
+let detailTrigger = null;
+let detailPinned = false;
+let closeDetailTimer;
+
+function closeSourceDetail() {
+  clearTimeout(closeDetailTimer);
+  if (!detailTrigger) return;
+  detailTrigger.removeAttribute("aria-describedby");
+  sourceDetail.hidePopover();
+  detailTrigger = null;
+  detailPinned = false;
+}
+
+function showSourceDetail(trigger, name, review, pin = false) {
+  clearTimeout(closeDetailTimer);
+  if (detailTrigger === trigger) {
+    detailPinned ||= pin;
+    return;
+  }
+  closeSourceDetail();
+  detailTrigger = trigger;
+  detailPinned = pin;
+  sourceDetail.querySelector("strong").textContent = name;
+  sourceDetail.querySelector("p").textContent = review;
+  sourceDetail.showPopover();
+  trigger.setAttribute("aria-describedby", sourceDetail.id);
+
+  const anchor = trigger.getBoundingClientRect();
+  const { offsetWidth, offsetHeight } = sourceDetail;
+  const left = Math.max(8, Math.min(anchor.left, document.documentElement.clientWidth - offsetWidth - 8));
+  const below = anchor.top - offsetHeight - 8 < 8;
+  const top = below ? anchor.bottom + 8 : anchor.top - offsetHeight - 8;
+  sourceDetail.style.left = `${left}px`;
+  sourceDetail.style.top = `${top}px`;
+}
+
+function scheduleDetailClose() {
+  clearTimeout(closeDetailTimer);
+  if (!detailPinned) closeDetailTimer = setTimeout(closeSourceDetail, 160);
+}
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -32,7 +73,7 @@ function externalLink(url, text, label) {
   return link;
 }
 
-function sourceRow([name, url, rating, access]) {
+function sourceRow([name, url, rating, access, review]) {
   const row = element("tr");
   const portal = element("th");
   portal.scope = "row";
@@ -45,7 +86,23 @@ function sourceRow([name, url, rating, access]) {
   icon.addEventListener("error", () => icon.remove(), { once: true });
   icon.src = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(new URL(url).hostname)}&sz=64`;
   logo.append(icon);
-  brand.append(logo, element("strong", "", name));
+  const nameButton = element("button", "source-name", name);
+  nameButton.type = "button";
+  nameButton.addEventListener("pointerenter", event => {
+    if (event.pointerType === "mouse" && !detailPinned) showSourceDetail(nameButton, name, review);
+  });
+  nameButton.addEventListener("pointerleave", scheduleDetailClose);
+  nameButton.addEventListener("focusin", () => {
+    if (nameButton.matches(":focus-visible")) showSourceDetail(nameButton, name, review);
+  });
+  nameButton.addEventListener("focusout", () => {
+    if (detailTrigger === nameButton) closeSourceDetail();
+  });
+  nameButton.addEventListener("click", () => {
+    if (detailTrigger === nameButton && detailPinned) closeSourceDetail();
+    else showSourceDetail(nameButton, name, review, true);
+  });
+  brand.append(logo, nameButton);
   portal.append(brand);
 
   const score = element("td", "score", `${scoreFormat.format(rating)} / 10`);
@@ -81,6 +138,7 @@ function videoCard([author, handle, id, label, lang, published]) {
     player.allowFullscreen = true;
     player.referrerPolicy = "strict-origin-when-cross-origin";
     player.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1`;
+    card.classList.add("playing");
     play.replaceWith(player);
     player.focus();
   });
@@ -118,6 +176,7 @@ function renderVideos(key) {
 }
 
 function renderTopic() {
+  closeSourceDetail();
   const key = currentTopic();
   const topic = topics[key];
   for (const link of nav) {
@@ -126,12 +185,22 @@ function renderTopic() {
   }
   topicTitle.textContent = topic.name;
   document.title = `${topic.name} · News Radar`;
-  sourceList.replaceChildren(...rankedSources(key).slice(0, 10).map(sourceRow));
+  sourceList.replaceChildren(...rankedSources(key).slice(0, TOP_SOURCE_COUNT).map(sourceRow));
   document.querySelector("#analysis-link").href = `./analyza.html#${key}`;
   renderVideos(key);
 }
 
 window.addEventListener("hashchange", renderTopic);
+window.addEventListener("resize", closeSourceDetail);
+window.addEventListener("scroll", closeSourceDetail, { capture: true, passive: true });
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeSourceDetail();
+});
+document.addEventListener("pointerdown", event => {
+  if (detailTrigger && !detailTrigger.contains(event.target) && !sourceDetail.contains(event.target)) closeSourceDetail();
+});
+sourceDetail.addEventListener("pointerenter", () => clearTimeout(closeDetailTimer));
+sourceDetail.addEventListener("pointerleave", scheduleDetailClose);
 renderTopic();
 
 fetch("./latest-videos.json", { cache: "no-cache" })
