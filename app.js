@@ -158,9 +158,10 @@ function videoCard([author, handle, id, label, lang, published]) {
 
 function currentView() {
   const [requested, view] = location.hash.slice(1).split("/");
+  const knownTopic = Object.hasOwn(topics, requested);
   return {
-    key: Object.hasOwn(topics, requested) ? requested : "ai",
-    isNetworks: view === "networks",
+    key: knownTopic ? requested : "fun",
+    isNetworks: knownTopic && view === "networks",
   };
 }
 
