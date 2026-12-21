@@ -1,5 +1,5 @@
 import { topics } from "./data.js";
-import { rankedSources, TOP_SOURCE_COUNT } from "./sources.js";
+import { rankedSources, sourceDisplayLimit } from "./sources.js";
 import "./markets.js";
 
 const accessLabels = {
@@ -190,7 +190,7 @@ function renderTopic() {
   }
   topicTitle.textContent = topic.name;
   document.title = `${topic.name} · News Radar`;
-  const rows = rankedSources(key).slice(0, TOP_SOURCE_COUNT).map(sourceRow);
+  const rows = rankedSources(key).slice(0, sourceDisplayLimit(key)).map(sourceRow);
   sourceList.replaceChildren(...rows);
   document.querySelector("#sources-title").textContent = `Top ${rows.length} zdrojov`;
   document.querySelector("#analysis-link").href = `./analyza.html#${key}`;

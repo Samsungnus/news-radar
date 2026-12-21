@@ -1,5 +1,5 @@
 import { topics } from "./data.js";
-import { rankedSources, TOP_SOURCE_COUNT } from "./sources.js";
+import { rankedSources, sourceDisplayLimit } from "./sources.js";
 
 const notes = {
   ai: "The Batch na pravidelný prehľad, Stanford a Epoch AI na dlhšie trendy, Artificial Analysis na porovnanie modelov. Pri tvrdení o výkone otvor metodiku testu alebo pôvodnú prácu.",
@@ -8,7 +8,7 @@ const notes = {
   financie: "FT, Bloomberg a Reuters na kontext k pohybu trhu. SEC EDGAR na firemné výkazy, Morningstar na fondy a správca indexu na jeho pravidlá. Pri kotáciách sleduj menu a čas.",
   it: "Notebookcheck a GSMArena na výber notebooku alebo mobilu, TechPowerUp a Gamers Nexus na komponenty. Pri akcii z ChinaPlanet skontroluj cenu a dostupnosť cez Heuréku aj s dopravou.",
   games: "Oficiálny katalóg Game Pass ukazuje hry v predplatnom. Pure Xbox sleduje novinky pre Xbox, PC Gamer pokrýva PC. CrazyGames, Poki a Coolmath Games ponúkajú hranie priamo v prehliadači.",
-  ine: "Stolové hry, mapy, kultúra, digitálne archívy a praktické nástroje. Board Game Arena je miesto na hranie stolových hier v prehliadači.",
+  ine: "Stolové hry, mapy, doprava, kultúra, varenie, vzdelávanie a ďalšie praktické nástroje. V hlavnom prehľade nájdeš všetkých 30 zdrojov z tejto témy.",
   fun: "Krátke čítanie, humor, webové experimenty a hádanky. Satirické weby sú označené v popise. Rating zohľadňuje najmä originalitu, spracovanie a to, či sa k zdroju oplatí vracať.",
   science: "Nature a Science na nové výsledky, Quanta a Vedátor na vysvetlenia. Pri titulkoch z tlačových správ otvor pôvodnú štúdiu a over, či už prešla recenziou.",
   health: "NIH a Examine na doplnky, AIS na športové doplnky, MedlinePlus a NHS na zdravie. ACSM a Stronger by Science pomôžu pri tréningu. Pri štúdiách sleduj, koho skúmali a aký veľký bol účinok.",
@@ -44,7 +44,7 @@ for (const tab of document.querySelectorAll(".analysis-nav a")) {
   const body = table.createTBody();
   sources.forEach(([name, url, rating, access, review], index) => {
     const row = body.insertRow();
-    if (index === TOP_SOURCE_COUNT - 1) row.className = "top-cutoff";
+    if (sourceDisplayLimit(key) < sources.length && index === sourceDisplayLimit(key) - 1) row.className = "top-cutoff";
     const source = document.createElement("th");
     source.scope = "row";
     const link = document.createElement("a");

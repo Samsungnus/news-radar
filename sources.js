@@ -273,6 +273,16 @@ export const sourcesByTopic = {
     ["LanguageTool", "https://languagetool.org/", 7.9, "mixed", "Kontrola pravopisu a štýlu vo viacerých jazykoch. Rozsah návrhov závisí od jazyka a plánu."],
     ["RecipeTin Eats", "https://www.recipetineats.com/", 7.8, "free", "Recepty s vysvetlením techniky, náhrad surovín a postupov. Praktický zdroj na varenie."],
     ["Wiktionary", "https://www.wiktionary.org/", 7.7, "free", "Otvorené slovníky s výslovnosťou, etymológiou a prekladmi. Rozsah hesiel závisí od jazyka."],
+    ["Web umenia", "https://www.webumenia.sk/", 9.15, "free", "Digitálne zbierky slovenských galérií, prehliadanie diel a tematické články. Vhodné na objavovanie slovenského umenia."],
+    ["MIT OpenCourseWare", "https://ocw.mit.edu/", 9.1, "free", "Voľné materiály z univerzitných kurzov vrátane poznámok, úloh a vybraných prednášok."],
+    ["Khan Academy", "https://www.khanacademy.org/", 9.05, "free", "Krátke lekcie a precvičovanie matematiky, prírodných vied a ďalších predmetov vlastným tempom."],
+    ["Flightradar24", "https://www.flightradar24.com/", 8.95, "mixed", "Mapa letov a informácie o lietadlách. Dlhšia história a časť detailov sú platené."],
+    ["Serious Eats", "https://www.seriouseats.com/", 8.85, "free", "Testované recepty a vysvetlenia kuchárskych postupov. Vhodné, keď chceš pochopiť aj dôvod jednotlivých krokov."],
+    ["The Met Collection", "https://www.metmuseum.org/art/collection", 8.75, "free", "Online katalóg zbierok Metropolitného múzea s fotografiami, popismi a otvorenými obrazovými materiálmi."],
+    ["Repair Café", "https://www.repaircafe.org/en/", 8.65, "free", "Mapa komunitných opravovní, návody a rady k opravám bežných domácich vecí."],
+    ["MusicBrainz", "https://musicbrainz.org/", 8.55, "free", "Otvorená databáza interpretov, vydaní a nahrávok. Užitočné na dohľadávanie presných verzií a kreditov."],
+    ["eBird", "https://ebird.org/", 8.45, "free", "Záznamy pozorovaní vtákov, mapy výskytu a tipy na lokality. Vlastné pozorovania sa pridávajú cez účet."],
+    ["Stellarium Web", "https://stellarium-web.org/", 8.35, "free", "Interaktívne planetárium v prehliadači. Ukáže súhvezdia, planéty a smer pohľadu podľa polohy a času."],
   ],
   slovensko: [
     ["Aktuality.sk", "https://www.aktuality.sk/", 9.5, "mixed", "Domáca politika, regióny, ekonomika a investigatíva. Časť hĺbkových textov je v prémiovej sekcii."],
@@ -298,7 +308,9 @@ export const sourcesByTopic = {
   ],
 };
 
-export const TOP_SOURCE_COUNT = 15;
+export function sourceDisplayLimit(key) {
+  return key === "ine" ? 30 : 15;
+}
 
 export function rankedSources(key) {
   return [...sourcesByTopic[key]].sort((left, right) => right[2] - left[2]);
