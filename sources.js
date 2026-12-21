@@ -1,8 +1,10 @@
 import { extraSources } from "./extra-sources.js";
+import { creativeSources } from "./creative-tools.js";
 
 // [Name, URL, rating from 0–10, access, editorial assessment]
 export const sourcesByTopic = {
   ...extraSources,
+  ai_create: creativeSources,
   ai: [
     ["The Batch", "https://www.deeplearning.ai/the-batch", 9.6, "free", "Výber výskumu, produktov a priemyselných správ raz za týždeň. Dobrá prvá zastávka; pri rýchlych oznámeniach má týždenný odstup."],
     ["Stanford AI Index", "https://hai.stanford.edu/ai-index", 9.5, "free", "Výročná správa s metodikou o výkone modelov, investíciách a používaní AI. Výborná na trendy; aktualizuje sa najmä ročne."],
@@ -313,6 +315,7 @@ export const sourcesByTopic = {
 };
 
 export function sourceDisplayLimit(key) {
+  if (key === "ai_create") return 50;
   return key === "ine" ? 30 : 15;
 }
 

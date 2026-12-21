@@ -10,6 +10,8 @@ const accessLabels = {
   paid: ["🔒", "Predplatné"],
 };
 const scoreFormat = new Intl.NumberFormat("sk-SK", { minimumFractionDigits: 1 });
+const usdFormat = new Intl.NumberFormat("sk-SK", { maximumFractionDigits: 2 });
+const pricingLabels = { free: "Bezplatný plán s limitmi", local: "Lokálne bez predplatného", paid: "Mesačný plán", trial: "Mesačný plán po skúške" };
 const nav = document.querySelectorAll("#topics a");
 const sourceList = document.querySelector("#sources");
 const videoList = document.querySelector("#videos");
@@ -75,19 +77,25 @@ function externalLink(url, text, label) {
   return link;
 }
 
-function sourceRow([name, url, rating, access, review]) {
+function siteIcon(name, url, className = "logo") {
+  const logo = element("span", className, name.slice(0, 2).toUpperCase());
+  logo.setAttribute("aria-hidden", "true");
+  const image = element("img");
+  image.alt = "";
+  image.loading = "lazy";
+  image.referrerPolicy = "no-referrer";
+  image.addEventListener("error", () => image.remove(), { once: true });
+  image.src = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(new URL(url).hostname)}&sz=64`;
+  logo.append(image);
+  return logo;
+}
+
+function sourceRow([name, url, rating, access, review, price]) {
   const row = element("tr");
   const portal = element("th");
   portal.scope = "row";
   const brand = element("div", "brand");
-  const logo = element("span", "logo", name.slice(0, 2).toUpperCase());
-  logo.setAttribute("aria-hidden", "true");
-  const icon = element("img");
-  icon.alt = "";
-  icon.referrerPolicy = "no-referrer";
-  icon.addEventListener("error", () => icon.remove(), { once: true });
-  icon.src = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(new URL(url).hostname)}&sz=64`;
-  logo.append(icon);
+  const logo = siteIcon(name, url);
   const nameButton = element("button", "source-name", name);
   nameButton.type = "button";
   nameButton.addEventListener("pointerenter", event => {
@@ -116,7 +124,7 @@ function sourceRow([name, url, rating, access, review]) {
   badge.setAttribute("aria-label", label);
   status.append(badge);
   const country = element("td", "icon-cell");
-  const region = sourceCountry(url);
+  const region = sourceCountry(url, price?.country);
   if (region.code === "INT") {
     const globe = element("span", "country-globe", "🌐");
     globe.title = region.label;
@@ -134,7 +142,20 @@ function sourceRow([name, url, rating, access, review]) {
   }
   const visit = element("td");
   visit.append(externalLink(url, "Web ↗", `Otvoriť ${name} v novej karte`));
-  row.append(portal, score, status, country, visit);
+  row.append(portal, score, status, country);
+  if (price) {
+    const cell = element("td", "tool-price");
+    const title = pricingLabels[price.mode];
+    const amount = `${usdFormat.format(price.amount)} USD`;
+    const link = externalLink(price.pricing, amount, `Cenník ${name}, ${amount} mesačne. ${title}.`);
+    link.title = title;
+    cell.append(link);
+    if (price.mode === "trial" || price.mode === "local") {
+      cell.append(element("small", "", price.mode === "trial" ? "po skúške" : "lokálne"));
+    }
+    row.append(cell);
+  }
+  row.append(visit);
   return row;
 }
 
@@ -190,7 +211,10 @@ function renderNetworks(key) {
     const list = element("ul", "network-links");
     for (const [name, url, description] of entries) {
       const item = element("li");
-      item.append(externalLink(url, name + " ↗", `Otvoriť ${name} v novej karte`), element("p", "", description));
+      const link = externalLink(url, name, `Otvoriť ${name} v novej karte`);
+      const info = element("div", "network-info");
+      info.append(link, element("p", "", description));
+      item.append(siteIcon(name, url, "logo network-icon"), info);
       list.append(item);
     }
     card.append(heading, list);
@@ -247,6 +271,8 @@ function renderTopic() {
     return;
   }
   const rows = rankedSources(key).slice(0, sourceDisplayLimit(key)).map(sourceRow);
+  document.querySelector("#price-column").hidden = key !== "ai_create";
+  document.querySelector("#price-note").hidden = key !== "ai_create";
   sourceList.replaceChildren(...rows);
   document.querySelector("#sources-title").textContent = `Top ${rows.length} zdrojov`;
   document.querySelector("#analysis-link").href = `./analyza.html#${key}`;

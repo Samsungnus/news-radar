@@ -33,9 +33,9 @@ const countries = new Map(Object.entries(groups).flatMap(([code, domains]) =>
   domains.split(" ").map(domain => [domain, code])));
 const regionNames = new Intl.DisplayNames(["sk"], { type: "region" });
 
-export function sourceCountry(url) {
+export function sourceCountry(url, origin) {
   const host = new URL(url).hostname.replace(/^www\./, "");
-  const code = countries.get(host) ?? "INT";
+  const code = origin ?? countries.get(host) ?? "INT";
   const label = code === "INT" ? "Medzinárodný zdroj" : regionNames.of(code);
   return { code, label };
 }
