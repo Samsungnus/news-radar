@@ -3,6 +3,7 @@ import { networkGroups, networks } from "./networks.js";
 import { rankedSources, sourceDisplayLimit } from "./sources.js";
 import { sourceCountry } from "./source-countries.js";
 import "./markets.js";
+import "./weather.js";
 
 const accessLabels = {
   free: ["🔓", "Voľný"],

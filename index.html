@@ -10,13 +10,23 @@
   <script type="module" src="./app.js"></script>
 </head>
 <body>
-  <header class="masthead">
+  <header class="masthead radar-masthead">
     <div class="shell">
-      <h1>News Radar</h1>
+      <div class="masthead-intro">
+        <h1>News Radar</h1>
+        <section class="weather" aria-labelledby="weather-location">
+          <div class="weather-heading">
+            <h2 id="weather-location">Banská Bystrica</h2>
+            <a href="https://open-meteo.com/">Open-Meteo</a>
+          </div>
+          <p id="weather-status" role="status">Načítavam predpoveď…</p>
+          <ul id="weather-days" class="weather-days" aria-label="Predpoveď na sedem dní" hidden></ul>
+        </section>
+      </div>
       <aside class="markets" aria-label="Trhové kotácie">
         <div class="market-quotes">
           <div class="market-item market-index">
-            <a href="https://finance.yahoo.com/quote/%5EGSPC/">S&amp;P 500 · Yahoo Finance</a>
+            <a href="https://finance.yahoo.com/quote/%5EGSPC/" title="S&amp;P 500 na Yahoo Finance">S&amp;P 500</a>
             <strong id="spx-value">Načítavam…</strong>
             <span id="spx-change" class="market-change" title="Zmena oproti predošlému záveru">—</span>
             <svg id="spx-chart" class="sparkline" viewBox="0 0 160 30" role="img" aria-label="S&P 500: graf sa načítava"><polyline /></svg>
@@ -32,7 +42,7 @@
             <small id="nasdaq-time">Body · oneskorená kotácia</small>
           </div>
           <div class="market-item">
-            <a href="https://exchange.coinbase.com/trade/BTC-USD">Bitcoin · Coinbase</a>
+            <a href="https://exchange.coinbase.com/trade/BTC-USD" title="Bitcoin na Coinbase">Bitcoin</a>
             <strong id="btc-value">Načítavam…</strong>
             <span id="btc-change" class="market-change" title="Zmena za posledných 24 hodín">—</span>
             <svg id="btc-chart" class="sparkline" viewBox="0 0 160 30" role="img" aria-label="Bitcoin: graf sa načítava"><polyline /></svg>
@@ -40,7 +50,7 @@
             <small id="btc-time">USD · posledný obchod</small>
           </div>
           <div class="market-item">
-            <a href="https://finance.yahoo.com/quote/GC%3DF/">Gold · COMEX futures</a>
+            <a href="https://finance.yahoo.com/quote/GC%3DF/" title="Zlato · COMEX futures">Gold</a>
             <strong id="gold-value">Načítavam…</strong>
             <span id="gold-change" class="market-change" title="Zmena oproti predošlému záveru">—</span>
             <svg id="gold-chart" class="sparkline" viewBox="0 0 160 30" role="img" aria-label="Gold: graf sa načítava"><polyline /></svg>
@@ -50,26 +60,22 @@
         </div>
       </aside>
       <nav id="topics" aria-label="Témy">
-        <div class="topic-row">
-          <a href="#ai">AI_News</a>
-          <a href="#ai_programmer">AI_Programmer</a>
-          <a href="#ai_create">AI_Create</a>
-          <a href="#tech">Technology</a>
-          <a href="#it">IT</a>
-          <a href="#games">Games</a>
-          <a href="#fun">FUN</a>
-          <a href="#science">Science</a>
-          <a href="#health">Health &amp; Fitness</a>
-        </div>
-        <div class="topic-row">
-          <a href="#lifehacks">LifeHacks</a>
-          <a href="#financie">Finance</a>
-          <a href="#ekonomika">Economy &amp; Business</a>
-          <a href="#ine">Other</a>
-          <a href="#svet">World</a>
-          <a href="#europa">Europe</a>
-          <a href="#slovensko">Slovakia</a>
-        </div>
+        <a href="#ai">AI_News</a>
+        <a href="#ai_programmer">AI_Programmer</a>
+        <a href="#ai_create">AI_Create</a>
+        <a href="#tech">Technology</a>
+        <a href="#it">IT</a>
+        <a href="#games">Games</a>
+        <a href="#fun">FUN</a>
+        <a href="#science">Science</a>
+        <a href="#health">Health &amp; Fitness</a>
+        <a href="#lifehacks">LifeHacks</a>
+        <a href="#financie">Finance</a>
+        <a href="#ekonomika">Economy &amp; Business</a>
+        <a href="#ine">Other</a>
+        <a href="#svet">World</a>
+        <a href="#europa">Europe</a>
+        <a href="#slovensko">Slovakia</a>
       </nav>
     </div>
   </header>
