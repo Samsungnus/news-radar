@@ -27,12 +27,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Fetch index quote
+      - name: Fetch market quotes
         run: |
-          if curl --fail --silent --show-error --max-time 10 https://samsungnus.github.io/news-radar/spx.json -o deployed-spx.json && node -e 'const q = require("./deployed-spx.json"), seed = require("./spx.json"); if (!(Number.isFinite(q.points) && q.points > 0 && Date.parse(q.quotedAt) >= Date.parse(seed.quotedAt))) process.exit(1)'; then
-            mv deployed-spx.json spx.json
-          fi
-          node scripts/update-spx.mjs || echo "::warning::Index refresh failed. Publishing the last available quote if present."
+          curl --fail --silent --show-error --max-time 10 https://samsungnus.github.io/news-radar/market-quotes.json -o deployed-market-quotes.json || true
+          node scripts/update-markets.mjs deployed-market-quotes.json || echo "::warning::A market quote could not be refreshed. Keeping available quotes."
       - name: Load YouTube videos
         env:
           REFRESH_VIDEOS: ${{ github.event_name != 'schedule' || github.event.schedule == '19 */3 * * *' }}
@@ -48,6 +46,7 @@ jobs:
           mkdir site
           cp *.html *.js styles.css site/
           if test -s spx.json; then cp spx.json site/; fi
+          if test -s market-quotes.json; then cp market-quotes.json site/; fi
           if test -s latest-videos.json; then cp latest-videos.json site/; fi
           node scripts/version-assets.mjs site "$GITHUB_SHA"
       - uses: actions/upload-pages-artifact@v3

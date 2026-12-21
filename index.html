@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Výber zdrojov pre AI, technológie, hry, vedu, financie, ekonomiku a biznis, svet, Európu a Slovensko.">
+  <meta name="description" content="Výber zdrojov pre AI, technológie, hry, zábavu, vedu, zdravie, fitness, financie, ekonomiku a správy.">
   <meta name="theme-color" content="#17253d">
   <title>News Radar</title>
   <link rel="stylesheet" href="./styles.css">
@@ -16,29 +16,51 @@
       <nav id="topics" aria-label="Témy">
         <a href="#ai">AI</a>
         <a href="#tech">Technológie</a>
+        <a href="#it">IT</a>
         <a href="#games">Games</a>
+        <a href="#fun">FUN</a>
         <a href="#science">Science</a>
+        <a href="#health">Health &amp; Fitness</a>
         <a href="#financie">Financie</a>
         <a href="#ekonomika">Ekonomika a Business</a>
+        <a href="#ine">Iné</a>
         <a href="#svet">Svet</a>
         <a href="#europa">Európa</a>
         <a href="#slovensko">Slovensko</a>
       </nav>
-      <aside class="markets" aria-label="S&P 500 a Bitcoin">
+      <aside class="markets" aria-label="Trhové kotácie">
         <div class="market-quotes">
           <div class="market-item market-index">
             <a href="https://finance.yahoo.com/quote/%5EGSPC/">S&amp;P 500 · Yahoo Finance</a>
             <strong id="spx-value">Načítavam…</strong>
+            <span id="spx-change" class="market-change" title="Zmena oproti predošlému záveru">—</span>
             <svg id="spx-chart" class="sparkline" viewBox="0 0 160 30" role="img" aria-label="S&P 500: graf sa načítava"><polyline /></svg>
             <small class="chart-period">Posledná obchodná seansa</small>
             <small id="spx-time">Body · oneskorená kotácia</small>
           </div>
           <div class="market-item">
+            <a href="https://finance.yahoo.com/quote/%5EIXIC/">Nasdaq Composite</a>
+            <strong id="nasdaq-value">Načítavam…</strong>
+            <span id="nasdaq-change" class="market-change" title="Zmena oproti predošlému záveru">—</span>
+            <svg id="nasdaq-chart" class="sparkline" viewBox="0 0 160 30" role="img" aria-label="Nasdaq: graf sa načítava"><polyline /></svg>
+            <small class="chart-period">Posledná obchodná seansa</small>
+            <small id="nasdaq-time">Body · oneskorená kotácia</small>
+          </div>
+          <div class="market-item">
             <a href="https://exchange.coinbase.com/trade/BTC-USD">Bitcoin · Coinbase</a>
             <strong id="btc-value">Načítavam…</strong>
+            <span id="btc-change" class="market-change" title="Zmena za posledných 24 hodín">—</span>
             <svg id="btc-chart" class="sparkline" viewBox="0 0 160 30" role="img" aria-label="Bitcoin: graf sa načítava"><polyline /></svg>
             <small class="chart-period">Posledných 24 hodín</small>
             <small id="btc-time">USD · posledný obchod</small>
+          </div>
+          <div class="market-item">
+            <a href="https://finance.yahoo.com/quote/GC%3DF/">Gold · COMEX futures</a>
+            <strong id="gold-value">Načítavam…</strong>
+            <span id="gold-change" class="market-change" title="Zmena oproti predošlému záveru">—</span>
+            <svg id="gold-chart" class="sparkline" viewBox="0 0 160 30" role="img" aria-label="Gold: graf sa načítava"><polyline /></svg>
+            <small class="chart-period">Seansa · USD za trójsku uncu</small>
+            <small id="gold-time">Oneskorená kotácia</small>
           </div>
         </div>
       </aside>

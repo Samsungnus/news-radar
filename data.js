@@ -17,10 +17,35 @@ export const topics = {
   },
   games: {
     name: "Games",
+    videos: [
+      ["Xbox · oficiálny kanál", "Xbox", "sFRg29Oj6p0", "Light Up The Town · trailer pre Xbox", "EN"],
+      ["Digital Foundry", "DigitalFoundry", "gj836-4DBBM", "Technický rozbor modulárneho automatu Polycade", "EN"],
+      ["PC Gamer · redakcia", "PCGamer", "RFXEmwmMnbc", "Mačky a psy v GTA 6", "EN"],
+    ],
+  },
+  it: {
+    name: "IT",
+    videos: [
+      ["Hardware Unboxed", "Hardwareunboxed", "8j3mt39ZBOw", "Test DLSS Ray Reconstruction na grafike Radeon", "EN"],
+      ["Gamers Nexus", "GamersNexus", "VCc0MMd1SWw", "Diskusia o dopyte po hardvéri pre AI", "EN"],
+      ["GSMArena · redakcia", "GSMArenaOfficial", "Lm9Eib3d8VY", "Recenzia Motorola Signature 27", "EN"],
+      ["Notebookcheck · redakcia", "NotebookcheckReviews", "H4ZDcpSwwe4", "Porovnanie kamier Blackmagic PYXIS 6K a 12K", "EN"],
+    ],
+  },
+  ine: {
+    name: "Iné",
+    videos: [],
+  },
+  fun: {
+    name: "FUN",
     videos: [],
   },
   science: {
     name: "Science",
+    videos: [],
+  },
+  health: {
+    name: "Health & Fitness",
     videos: [],
   },
   svet: {
