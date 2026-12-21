@@ -1,5 +1,6 @@
 import { extraSources } from "./extra-sources.js";
 import { creativeSources } from "./creative-tools.js";
+import { browserGames } from "./browser-games.js";
 
 // [Name, URL, rating from 0–10, access, editorial assessment]
 export const sourcesByTopic = {
@@ -144,6 +145,7 @@ export const sourcesByTopic = {
     ["Agence Europe", "https://agenceurope.eu/", 8.0, "paid", "Špecializovaný servis o európskych inštitúciách a politikách. Užitočný pri sústavnom sledovaní agendy s predplatným."],
   ],
   games: [
+    ...browserGames,
     ["Eurogamer", "https://www.eurogamer.net/", 9.6, "mixed", "Novinky, recenzie a reportáže z PC a konzol. Užitočné najmä pri hodnotení hier a širšom kontexte vydaní."],
     ["PC Gamer", "https://www.pcgamer.com/", 9.5, "free", "PC hry, hardvér, recenzie, vydania a aktualizácie. Najlepšie pokrytie pre hráča na počítači."],
     ["Digital Foundry", "https://www.digitalfoundry.net/", 9.4, "mixed", "Technické rozbory hier, snímkovanie a porovnania PC a konzol. Silný doplnok k hodnoteniu samotnej hry."],
@@ -157,9 +159,6 @@ export const sourcesByTopic = {
     ["SteamDB", "https://steamdb.info/", 8.6, "free", "História cien, aktualizácie a počty hráčov na Steame. Špecializovaná databáza pre jednu platformu."],
     ["Game Informer", "https://gameinformer.com/", 8.5, "free", "Recenzie, rozhovory, videá a dátumy vydania. Užitočný všeobecný zdroj pre aktuálne hry."],
     ["Vortex", "https://www.vortex.cz/", 8.4, "free", "České herné spravodajstvo, recenzie a videá s pokrytím českých a slovenských štúdií."],
-    ["CrazyGames", "https://www.crazygames.com/", 9.02, "free", "Hry priamo v prehliadači. Široký katalóg od logických hier po akciu a multiplayer. Počítaj s reklamami."],
-    ["Poki", "https://poki.com/", 8.98, "free", "Hry priamo v prehliadači na krátke hranie, často aj na dotykovej obrazovke. Katalóg je podporovaný reklamou."],
-    ["Coolmath Games", "https://www.coolmathgames.com/", 8.96, "mixed", "Hry priamo v prehliadači so zameraním na logiku, stratégiu a hádanky. Základný výber je voľný s reklamami."],
     ["Xbox Game Pass · Katalóg", "https://www.xbox.com/sk-SK/xbox-game-pass/games", 9.18, "mixed", "Oficiálny katalóg Game Pass pre konzolu aj PC. Prehľad je voľný, hranie závisí od predplatného, platformy a regiónu."],
     ["Xbox Wire", "https://news.xbox.com/en-us/", 8.95, "free", "Oficiálne oznámenia Xboxu vrátane prírastkov a odchodov z Game Passu. Správy publikuje samotná značka."],
     ["Nintendo Life", "https://www.nintendolife.com/", 8.3, "free", "Nintendo hry, recenzie, vydania a praktické tipy. Výborný špecializovaný zdroj pre hráčov na Switchi."],
@@ -169,6 +168,9 @@ export const sourcesByTopic = {
     ["GamesRadar+", "https://www.gamesradar.com/", 7.9, "free", "Návody, novinky a recenzie hier. Užitočné najmä pri hľadaní konkrétnych rád."],
     ["OpenCritic", "https://opencritic.com/", 7.8, "free", "Agreguje recenzie médií a odkazuje na originály. Percentá čítaj v kontexte platformy a počtu recenzií."],
     ["Indie Games Plus", "https://indiegamesplus.com/", 7.7, "free", "Odporúčania a krátke texty o nezávislých hrách. Vhodné na objavovanie menších titulov."],
+    ["TrueAchievements", "https://www.trueachievements.com/", 8.8, "free", "Xbox achievementy, návody a sledovanie prírastkov a odchodov v Game Passe."],
+    ["PCGamingWiki", "https://www.pcgamingwiki.com/wiki/Home", 8.7, "free", "Komunitná databáza opráv, kompatibility a nastavení PC hier. Praktická pri starších alebo technicky náročných tituloch."],
+    ["GG.deals", "https://gg.deals/", 8.6, "free", "Zľavy, história cien PC hier a prehľad predplatných. Oficiálne obchody sa dajú filtrovať samostatne."],
   ],
   fun: [
     ["Neal.fun", "https://neal.fun/", 9.6, "free", "Originálne interaktívne webové experimenty, od drobných hier po hravé vizualizácie. Každý projekt funguje samostatne."],
@@ -315,7 +317,7 @@ export const sourcesByTopic = {
 };
 
 export function sourceDisplayLimit(key) {
-  if (key === "ai_create") return 50;
+  if (key === "ai_create" || key === "games") return 50;
   return key === "ine" ? 30 : 15;
 }
 

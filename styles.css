@@ -87,6 +87,7 @@ td:last-child { white-space: nowrap; }
 .free { color: #315a25; }
 .paid, .mixed { color: #75491e; }
 .note { color: #475773; font-size: .86rem; margin: .55rem 0 0; }
+.games-note { margin: 0 0 .55rem; }
 .videos { display: grid; gap: .55rem; }
 .video-card { display: grid; grid-template-columns: minmax(5.5rem, 31%) minmax(0, 1fr); align-items: start; gap: .65rem; padding: .55rem; }
 .video-card.playing { grid-template-columns: minmax(0, 1fr); }

@@ -10,7 +10,7 @@ const notes = {
   svet: "Reuters alebo AP na prvé fakty. BBC, DW, France 24 a Al Jazeera pridávajú rôzne geografické perspektívy. Pri konflikte porovnaj viac redakcií a následne otvor špecializovanú analýzu.",
   financie: "FT, Bloomberg a Reuters na kontext k pohybu trhu. SEC EDGAR na firemné výkazy, Morningstar na fondy a správca indexu na jeho pravidlá. Pri kotáciách sleduj menu a čas.",
   it: "Notebookcheck a GSMArena na výber notebooku alebo mobilu, TechPowerUp a Gamers Nexus na komponenty. Pri akcii z ChinaPlanet skontroluj cenu a dostupnosť cez Heuréku aj s dopravou.",
-  games: "Oficiálny katalóg Game Pass ukazuje hry v predplatnom. Pure Xbox sleduje novinky pre Xbox, PC Gamer pokrýva PC. CrazyGames, Poki a Coolmath Games ponúkajú hranie priamo v prehliadači.",
+  games: "Výber má 25 webov na hranie v prehliadači a 25 zdrojov pre správy, recenzie, vydania, PC a konzoly. Pri hraní sa skóre opiera o popularitu, kvalitu katalógu a pohodlie hrania. Pri médiách a databázach sa zohľadňuje najmä kvalita pokrytia a praktická hodnota.",
   ine: "Stolové hry, mapy, doprava, kultúra, varenie, vzdelávanie a ďalšie praktické nástroje. V hlavnom prehľade nájdeš všetkých 30 zdrojov z tejto témy.",
   fun: "Krátke čítanie, humor, webové experimenty a hádanky. Satirické weby sú označené v popise. Rating zohľadňuje najmä originalitu, spracovanie a to, či sa k zdroju oplatí vracať.",
   science: "Nature a Science na nové výsledky, Quanta a Vedátor na vysvetlenia. Pri titulkoch z tlačových správ otvor pôvodnú štúdiu a over, či už prešla recenziou.",

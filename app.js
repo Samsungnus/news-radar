@@ -1,4 +1,5 @@
 import { topics } from "./data.js";
+import { browserGameUrls } from "./browser-games.js";
 import { networkGroups, networks } from "./networks.js";
 import { rankedSources, sourceDisplayLimit } from "./sources.js";
 import { sourceCountry } from "./source-countries.js";
@@ -142,7 +143,8 @@ function sourceRow([name, url, rating, access, review, price]) {
     country.append(flag);
   }
   const visit = element("td");
-  visit.append(externalLink(url, "Web ↗", `Otvoriť ${name} v novej karte`));
+  const canPlay = browserGameUrls.has(url);
+  visit.append(externalLink(url, canPlay ? "Hrať ↗" : "Web ↗", `Otvoriť ${name} v novej karte`));
   row.append(portal, score, status, country);
   if (price) {
     const cell = element("td", "tool-price");
@@ -274,6 +276,7 @@ function renderTopic() {
   const rows = rankedSources(key).slice(0, sourceDisplayLimit(key)).map(sourceRow);
   document.querySelector("#price-column").hidden = key !== "ai_create";
   document.querySelector("#price-note").hidden = key !== "ai_create";
+  document.querySelector("#games-note").hidden = key !== "games";
   sourceList.replaceChildren(...rows);
   document.querySelector("#sources-title").textContent = `Top ${rows.length} zdrojov`;
   document.querySelector("#analysis-link").href = `./analyza.html#${key}`;

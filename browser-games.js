@@ -1,0 +1,30 @@
+// Direct links to games or to a catalogue playable in the browser.
+export const browserGames = [
+  ["Poki", "https://poki.com/", 9.7, "free", "Veľký katalóg krátkych hier s dobrým výberom pre dotykový displej. Hranie je podporované reklamou."],
+  ["CrazyGames", "https://www.crazygames.com/", 9.6, "free", "Výber od logických hier po závody, 3D akciu a multiplayer. Pri každej hre si môžeš overiť podporované zariadenia."],
+  ["itch.io · Webové hry", "https://itch.io/games/html5", 9.5, "mixed", "Indie hry, experimenty a tituly z game jamov. Odkaz vedie do katalógu HTML5 hier, kde sú bezplatné aj platené tituly."],
+  ["Chess.com", "https://www.chess.com/play", 9.4, "mixed", "Šach s veľkou hráčskou základňou, zápasy proti ľuďom aj počítaču. Časť tréningu a analýz vyžaduje predplatné."],
+  ["Lichess", "https://lichess.org/", 9.4, "free", "Bezplatný šach bez reklám, turnaje, taktické úlohy a analýza partií."],
+  ["Board Game Arena", "https://en.boardgamearena.com/", 9.3, "mixed", "Licencované stolové hry v prehliadači na tablete aj PC. Na založenie stola pri prémiových hrách treba Premium."],
+  ["NYT Games", "https://www.nytimes.com/crosswords", 9.2, "mixed", "Denné anglické hádanky vrátane Wordle a Connections. Veľká krížovka a časti archívu sú platené."],
+  ["Coolmath Games", "https://www.coolmathgames.com/", 9.1, "mixed", "Logické hry, stratégia a hádanky. Voľný katalóg s reklamami a platené členstvo."],
+  ["Friv", "https://www.friv.com/", 9.1, "free", "Jednoducho prístupné arkády a logické hry. Niektoré sa dajú hrať vo dvojici na jednej klávesnici."],
+  ["Y8", "https://www.y8.com/", 9.0, "free", "Veľká zbierka HTML5 hier a archív Flash klasík. Staršie hry sa často ovládajú klávesnicou."],
+  ["Playhop", "https://playhop.com/", 8.9, "free", "Rozsiahly katalóg krátkych webových hier s výberom pre mobil aj desktop. Niektoré hry ponúkajú nákupy."],
+  ["GeoGuessr", "https://www.geoguessr.com/free", 8.9, "mixed", "Hádanie polohy podľa pohľadov z ulíc. Denná výzva je dostupná bez predplatného, širší výber režimov je platený."],
+  ["Newgrounds · Games", "https://www.newgrounds.com/games", 8.8, "free", "Autorské indie hry a Flash klasiky. Katalóg zahŕňa aj obsah pre dospelých, preto sa oplatí sledovať vekové označenia."],
+  ["Kongregate", "https://www.kongregate.com/en", 8.7, "free", "Komunitný katalóg prehliadačových hier so silným výberom arkád, logických a postupových hier."],
+  ["Armor Games", "https://armorgames.com/", 8.6, "free", "Webové stratégie, tower defense a dobrodružstvá. Pri starších tituloch môže byť potrebná klávesnica a myš."],
+  ["Gartic Phone", "https://garticphone.com/", 8.6, "free", "Spoločenská hra pre partiu. Zadania sa striedavo kreslia a opisujú, takže na konci vzniknú nečakané verzie pôvodnej vety."],
+  ["skribbl.io", "https://skribbl.io/", 8.5, "free", "Kreslenie a hádanie slov s vlastnou miestnosťou aj verejnými hrami. Na založenie miestnosti netreba účet."],
+  ["Pokémon Showdown", "https://play.pokemonshowdown.com/", 8.5, "free", "Komunitný simulátor súbojov Pokémonov s tvorbou tímov, rýchlymi zápasmi a rebríčkami."],
+  ["Sporcle", "https://www.sporcle.com/games/", 8.4, "mixed", "Veľký katalóg časovaných kvízov. Základ je voľný s reklamami, predplatné pridáva ďalšie výhody."],
+  ["JetPunk", "https://www.jetpunk.com/", 8.4, "free", "Časované kvízy, najmä geografické, dejepisné a jazykové. Výber je dostupný vo viacerých jazykoch."],
+  ["Arkadium", "https://www.arkadium.com/", 8.3, "mixed", "Solitéry, mahjong, sudoku a krížovky. Základný výber je voľný, časť hier či funkcií je súčasťou Plus."],
+  ["CardGames.io", "https://cardgames.io/", 8.3, "free", "Klasické kartové a stolové hry od solitéru a Hearts po dámu. Ovládanie je jednoduché aj na tablete."],
+  ["Miniplay", "https://www.miniplay.com/", 8.2, "free", "Katalóg arkád a klasických webových hier s trendmi, hodnoteniami a výberom noviniek."],
+  ["TETR.IO", "https://tetr.io/", 8.2, "free", "Súťažná hra so skladaním blokov. Najlepšie sa ovláda klávesnicou, ponúka sólo aj multiplayer."],
+  ["Puzzmo", "https://www.puzzmo.com/games", 8.1, "mixed", "Autorské denné logické, slovné a šachové hádanky v angličtine. Dnešné hry sú voľné, archív je platený."],
+];
+
+export const browserGameUrls = new Set(browserGames.map(([, url]) => url));
